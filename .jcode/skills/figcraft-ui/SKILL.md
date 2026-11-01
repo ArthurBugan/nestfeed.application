@@ -109,33 +109,49 @@ stored geometry. Then `export`/`render` is faithful.
 - After reparenting/copying, stale stored `width/height/transform` on the new
   node won't show until a re-bake.
 
-### PITFALL: `render` serves a STALE contact-sheet cache (build the preview from `export`)
+### `render` is deterministic and file-driven — a "stale" preview is a file bug
 
-`figcraft-cli render <file> -o <png> --page "Page 1"` **caches the rendered
-page by its page NAME** and serves it back as long as the name is unchanged.
-Consequences seen in the wild:
-- Edit the file (add/reorder frames, fix a layout) and re-`render` → you get
-  the **old** bytes (sha-unstable but visually identical to a previous run).
-- The committed `groupify-app.png` showed a 12-screen sheet with **Register
-  first and Dashboard missing**, even though `document.json` had 13 frames in
-  Dashboard-first order. The cache predates the redesign.
-- `render --page <unique-name>` does **not** bust it (still stale) — the cache
-  isn't keyed on name-only in a way a rename defeats; do **not** rely on
-  renaming the page to force a fresh render.
+`figcraft-cli render <file> -o <png> --page "Page 1"` re-renders the **current**
+file bytes; it does **not** cache by page name. Two consecutive renders of the
+same file produce byte-identical output, and changing the file changes the
+output. (Earlier we mistook a wrong preview for a `render` cache — the real
+cause, below.)
 
-**Rule: build `groupify-app.png` from `export`, not `render`.** `export` is
-genuinely file-driven (different input → different bytes). Reliable pipeline:
+**`render --page` is a single flat canvas that paints every top-level frame at
+its stored `transform` (x,y).** Two frames with the **same (x,y) stack**, and
+the one later in the page's `children` array paints **on top**. The page has no
+auto-layout (`child_layout: null`), so frames are placed purely by their
+`transform` — a frame whose `transform` is `null` defaults to the **(0,0) origin**.
+
+The real bug that made the committed preview look "stale": the 13th frame
+(**Register**, added after the 12 originals tiled a 4×3 grid) had
+`transform: null` → it resolved to **(0,0), the same cell as Dashboard**, and,
+being last in `children`, painted over it. So the sheet showed Register where
+Dashboard should be and Dashboard looked "missing" — while `export` (one node
+at a time) still showed Dashboard correctly. That is what looked like a stale
+cache.
+
+**Rules for a correct preview:**
+- Give **every** top-level frame a **distinct** grid cell: cols every **433**,
+  rows every **892** (`transform = [1,0,0,1, col*433, row*892]`). The 13
+  screens tile a 4×4 grid (rows 0–3); Register sits at `(0, 2676)`.
+- Audit before committing: assert no two page children share `(transform[4],
+  transform[5])`.
+- `groupify-app.png` (the committed preview) is a convenience **contact-sheet
+  thumbnail only** — it is **not** the design source of truth. The
+  `.figcraft` is the source of truth; regenerate the preview from it.
 
 ```
-# per-screen fresh exports (one png per top-level frame)
+# full-page contact sheet (every frame at its grid cell; must show all 13)
+figcraft-cli render groupify-app.figcraft -o groupify-app.png --page "Page 1"
+# per-screen proofs (one png per top-level frame, independent of stacking)
 figcraft-cli export groupify-app.figcraft -o <dir> --format png --scale 1
-# then composite the 13 tiles into groupify-app.png (Dashboard first), or just
-# keep the per-screen set. Avoid `render` for the committed preview.
+figcraft-cli export … --node <frameId>   # single screen, e.g. verify Dashboard
 ```
 
-`export --node <frameId>` is also fresh and is the right tool for single-screen
-proofs (e.g. verify the Dashboard alone). Use `render` only when you are
-certain its output cache is warm/absent (a truly fresh CLI state).
+Use `render` for the contact sheet and `export --node` for single-screen
+proofs; both are file-driven. A wrong picture means the file is wrong (usually
+a frame left at the origin or on top of another).
 
 ## Screens
 
