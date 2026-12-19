@@ -109,6 +109,50 @@ stored geometry. Then `export`/`render` is faithful.
 - After reparenting/copying, stale stored `width/height/transform` on the new
   node won't show until a re-bake.
 
+### `render` is deterministic and file-driven — a "stale" preview is a file bug
+
+`figcraft-cli render <file> -o <png> --page "Page 1"` re-renders the **current**
+file bytes; it does **not** cache by page name. Two consecutive renders of the
+same file produce byte-identical output, and changing the file changes the
+output. (Earlier we mistook a wrong preview for a `render` cache — the real
+cause, below.)
+
+**`render --page` is a single flat canvas that paints every top-level frame at
+its stored `transform` (x,y).** Two frames with the **same (x,y) stack**, and
+the one later in the page's `children` array paints **on top**. The page has no
+auto-layout (`child_layout: null`), so frames are placed purely by their
+`transform` — a frame whose `transform` is `null` defaults to the **(0,0) origin**.
+
+The real bug that made the committed preview look "stale": the 13th frame
+(**Register**, added after the 12 originals tiled a 4×3 grid) had
+`transform: null` → it resolved to **(0,0), the same cell as Dashboard**, and,
+being last in `children`, painted over it. So the sheet showed Register where
+Dashboard should be and Dashboard looked "missing" — while `export` (one node
+at a time) still showed Dashboard correctly. That is what looked like a stale
+cache.
+
+**Rules for a correct preview:**
+- Give **every** top-level frame a **distinct** grid cell: cols every **433**,
+  rows every **892** (`transform = [1,0,0,1, col*433, row*892]`). The 13
+  screens tile a 4×4 grid (rows 0–3); Register sits at `(0, 2676)`.
+- Audit before committing: assert no two page children share `(transform[4],
+  transform[5])`.
+- `groupify-app.png` (the committed preview) is a convenience **contact-sheet
+  thumbnail only** — it is **not** the design source of truth. The
+  `.figcraft` is the source of truth; regenerate the preview from it.
+
+```
+# full-page contact sheet (every frame at its grid cell; must show all 13)
+figcraft-cli render groupify-app.figcraft -o groupify-app.png --page "Page 1"
+# per-screen proofs (one png per top-level frame, independent of stacking)
+figcraft-cli export groupify-app.figcraft -o <dir> --format png --scale 1
+figcraft-cli export … --node <frameId>   # single screen, e.g. verify Dashboard
+```
+
+Use `render` for the contact sheet and `export --node` for single-screen
+proofs; both are file-driven. A wrong picture means the file is wrong (usually
+a frame left at the origin or on top of another).
+
 ## Screens
 
 13 frames (393×852 each) on one page: Dashboard(2), Groups(83), Channels(133),

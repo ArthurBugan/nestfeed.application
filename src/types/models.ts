@@ -17,7 +17,6 @@ export interface User {
   channelCount?: number;
   canAddChannel?: boolean;
   canAddGroup?: boolean;
-  /** Google/YouTube session present (playlists import with the user's own auth). */
   youtubeSynced?: boolean;
 }
 
@@ -59,6 +58,21 @@ export interface Channel {
   updatedAt?: string;
 }
 
+export interface Video {
+  id: string;
+  channelId: string;
+  groupId: string;
+  title: string;
+  description?: string | null;
+  thumbnail?: string | null;
+  url?: string | null;
+  publishedAt?: string | null;
+  contentType: string;
+  externalId?: string | null;
+  durationSeconds?: number | null;
+  viewsCount?: number | null;
+}
+
 export interface Anime {
   id: string;
   name: string;
@@ -93,7 +107,6 @@ export interface ShareLink {
   groupId?: string;
   groupCode?: string;
   linkCode?: string;
-  /** Share target: 'group' | 'collaborate' etc. */
   linkType?: string;
   permission?: string;
   createdAt?: string;

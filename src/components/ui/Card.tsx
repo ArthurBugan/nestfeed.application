@@ -3,7 +3,6 @@ import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 export interface CardProps {
   children: ReactNode;
-  /** `elevated` (default) uses surface + shadow; `filled` uses surface-secondary; `glass` adds translucency. */
   variant?: 'elevated' | 'filled' | 'outline';
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -16,10 +15,6 @@ const VARIANTS = {
   outline: 'bg-surface border border-border',
 } as const;
 
-/**
- * Surface container (spec 005, P1/P2): continuous corners, elevation,
- * consistent radius. Replaces inline `rounded-2xl + shadows.md` blocks.
- */
 export function Card({
   children,
   variant = 'elevated',

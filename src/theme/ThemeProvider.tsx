@@ -10,17 +10,13 @@ export type ThemeMode = 'light' | 'dark' | 'groupify' | 'system';
 
 interface ThemeContextValue {
   theme: ThemeMode;
-  /** The concrete palette variant in effect (resolves `system`). */
   variant: 'light' | 'dark' | 'groupify';
   isDark: boolean;
   setTheme: (theme: ThemeMode) => void;
-  /** Display preference: scales body text across the app. */
   fontSize: 'small' | 'medium' | 'large';
   setFontSize: (size: 'small' | 'medium' | 'large') => void;
-  /** Display preference: minimizes non-essential motion/animations. */
   reduceMotion: boolean;
   setReduceMotion: (value: boolean) => void;
-  /** Display preference: toggles haptic feedback (independent of motion). */
   hapticsEnabled: boolean;
   setHapticsEnabledPref: (value: boolean) => void;
 }
@@ -39,10 +35,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setHapticsEnabled: setHapticsEnabledStore,
   } = useAppStore();
   const [theme, setThemeState] = useState<ThemeMode>('system');
-  // Track the system scheme in state so runtime changes re-render consumers.
   const [systemScheme, setSystemScheme] = useState(Appearance.getColorScheme());
 
-  // Load saved theme on mount (non-blocking)
   useEffect(() => {
     AsyncStorage.getItem(THEME_KEY)
       .then((saved) => {
@@ -55,7 +49,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       });
   }, []);
 
-  // Subscribe to system theme changes
   useEffect(() => {
     const sub = Appearance.addChangeListener((pref) => {
       setSystemScheme(pref.colorScheme);
@@ -63,25 +56,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => sub.remove();
   }, []);
 
-  // Determine if dark mode is active
   const resolvedSystemScheme = systemScheme ?? 'light';
   const isDark = theme === 'system' ? resolvedSystemScheme === 'dark' : theme !== 'light';
   const variant: 'light' | 'dark' | 'groupify' =
     theme === 'system' ? (isDark ? 'dark' : 'light') : theme;
 
-  // Sync with app store
+  useEffect(() => {
+    Appearance.setColorScheme(theme === 'system' ? 'unspecified' : isDark ? 'dark' : 'light');
+  }, [theme, isDark]);
+
   useEffect(() => {
     if (isDark !== isDarkMode) {
       setDarkMode(isDark);
     }
   }, [isDark]);
 
-  // Push the haptics preference into the module-level gate.
   useEffect(() => {
     setHapticsEnabled(hapticsEnabled);
   }, [hapticsEnabled]);
 
-  // Save theme when changed
   const setTheme = async (newTheme: ThemeMode) => {
     setThemeState(newTheme);
     try {

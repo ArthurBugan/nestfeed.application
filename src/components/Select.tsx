@@ -115,11 +115,9 @@ export function Select({
     [resetSheetState]
   );
 
-  // Native sheet chrome still needs explicit colors (non-classname props).
   const bg = getThemeColor('background', isDark);
   const mutedFg = getThemeColor('muted', isDark);
 
-  // Accessible announced value: reads label + chosen option (or placeholder).
   const triggerLabel = selectedOption
     ? `${label || 'Selected option'}: ${selectedOption.label}`
     : `${label || 'Select'}: ${placeholder}. Opens selection.`;

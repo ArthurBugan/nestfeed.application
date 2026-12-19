@@ -45,8 +45,6 @@ export default function YouTubeImportScreen() {
   const groups = groupsData?.data ?? [];
   const { isDark } = useTheme();
   const { data: currentUser } = useCurrentUser();
-  /** Spec 007 rework: playlists resolve with the user's own synced YouTube
-   *  account (server-side, via their Google session) — no API keys. */
   const youtubeSynced = !!currentUser?.youtubeSynced;
   const statusTint = getThemeColor(youtubeSynced ? 'success' : 'warning', isDark);
   const statusTintBg = getThemeColor(youtubeSynced ? 'success-soft' : 'warning-soft', isDark);
@@ -64,13 +62,10 @@ export default function YouTubeImportScreen() {
       const parsed = lines.map(parseLine);
       const out: ResultState = { channels: [], errors: [], duplicates: 0 };
 
-      // Unparseable lines fail immediately.
       for (const p of parsed) {
         if (!p.ok) out.errors.push(`"${p.raw}" — ${p.error}`);
       }
 
-      // Channels/handles/videos always resolve server-side; playlists too —
-      // with the user's synced YouTube account (Google session).
       const { server, blocked } = splitForServer(parsed, youtubeSynced);
       for (const p of blocked) {
         out.errors.push(`"${p.raw}" — Playlist imports need a synced YouTube account (sign in with Google)`);

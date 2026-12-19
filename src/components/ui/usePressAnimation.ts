@@ -10,11 +10,6 @@ import { springs, durations } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { tap } from '@/theme/haptics';
 
-/**
- * Press feedback for any touchable (spec 005, P4/P5): a spring scale-down on
- * press-in with a light haptic tick. Honors reduce-motion by skipping the
- * animation (haptics still fire — they are tactile, not motion).
- */
 export function usePressAnimation(options?: { scaleTo?: number; haptic?: boolean }) {
   const scaleTo = options?.scaleTo ?? 0.97;
   const withHaptic = options?.haptic ?? true;
@@ -42,7 +37,6 @@ export function usePressAnimation(options?: { scaleTo?: number; haptic?: boolean
   return { animatedStyle, onPressIn, onPressOut, onPress };
 }
 
-/** Linear fade/scale entrance used for lists and empty states. */
 export function useEntranceAnimation(delay = 0) {
   const { reduceMotion } = useTheme();
   const progress = useSharedValue(reduceMotion ? 1 : 0);

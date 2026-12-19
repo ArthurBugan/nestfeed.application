@@ -8,7 +8,6 @@ interface AppState {
   isDarkMode: boolean;
   fontSize: FontSize;
   reduceMotion: boolean;
-  /** Haptic feedback toggle — independent of reduce-motion (tactile vs motion). */
   hapticsEnabled: boolean;
   toggleDarkMode: () => void;
   setDarkMode: (value: boolean) => void;
@@ -34,8 +33,6 @@ export const useAppStore = create<AppState>()(
     {
       name: 'app-display-prefs',
       storage: createJSONStorage(() => AsyncStorage),
-      // Only display preferences are persisted; isDarkMode mirrors the
-      // resolved theme and must not be restored across sessions.
       partialize: (state) => ({
         fontSize: state.fontSize,
         reduceMotion: state.reduceMotion,

@@ -8,30 +8,30 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		3CE738F9F538E6FABC6B91CF /* Pods_Nestfeed.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 935D50BA738F1F14FDA9C8AA /* Pods_Nestfeed.framework */; };
+		24A05F6667E1825DADFBDF1D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84A2FE97B80604E60A68378 /* ExpoModulesProvider.swift */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		4B58B754A7DD6D90BED98E0B /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDC86719B962B0DA408465A7 /* ExpoModulesProvider.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		C8825B3787DB6F164CA187CB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 409FD787EE96D453351A719C /* PrivacyInfo.xcprivacy */; };
+		C6E866882A1D9C640CA7097B /* Pods_Nestfeed.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1F733494366C45EDC045ABF /* Pods_Nestfeed.framework */; };
+		E4AB6581E9E7B93C78B64766 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 50B4979CA07AE0B43CDB811D /* PrivacyInfo.xcprivacy */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0C324DAEA8D16867142D8537 /* Pods-Nestfeed.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Nestfeed.release.xcconfig"; path = "Target Support Files/Pods-Nestfeed/Pods-Nestfeed.release.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Nestfeed.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nestfeed.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Nestfeed/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Nestfeed/Info.plist; sourceTree = "<group>"; };
-		409FD787EE96D453351A719C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Nestfeed/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		935D50BA738F1F14FDA9C8AA /* Pods_Nestfeed.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Nestfeed.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		50B4979CA07AE0B43CDB811D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Nestfeed/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7160271414EDE1DF677964D2 /* Pods-Nestfeed.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Nestfeed.release.xcconfig"; path = "Target Support Files/Pods-Nestfeed/Pods-Nestfeed.release.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Nestfeed/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		CDC86719B962B0DA408465A7 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Nestfeed/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		D84A2FE97B80604E60A68378 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Nestfeed/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Nestfeed/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Nestfeed/SceneDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* Nestfeed-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Nestfeed-Bridging-Header.h"; path = "Nestfeed/Nestfeed-Bridging-Header.h"; sourceTree = "<group>"; };
-		F2502DD07EE71F1476D1FA85 /* Pods-Nestfeed.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Nestfeed.debug.xcconfig"; path = "Target Support Files/Pods-Nestfeed/Pods-Nestfeed.debug.xcconfig"; sourceTree = "<group>"; };
+		F1F733494366C45EDC045ABF /* Pods_Nestfeed.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Nestfeed.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF379E7B457892CE222DE1A8 /* Pods-Nestfeed.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Nestfeed.debug.xcconfig"; path = "Target Support Files/Pods-Nestfeed/Pods-Nestfeed.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,7 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3CE738F9F538E6FABC6B91CF /* Pods_Nestfeed.framework in Frameworks */,
+				C6E866882A1D9C640CA7097B /* Pods_Nestfeed.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -56,7 +56,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				409FD787EE96D453351A719C /* PrivacyInfo.xcprivacy */,
+				50B4979CA07AE0B43CDB811D /* PrivacyInfo.xcprivacy */,
 			);
 			name = Nestfeed;
 			sourceTree = "<group>";
@@ -65,15 +65,23 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				935D50BA738F1F14FDA9C8AA /* Pods_Nestfeed.framework */,
+				F1F733494366C45EDC045ABF /* Pods_Nestfeed.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		7CD62133CCCDB2F198C1C5F3 /* ExpoModulesProviders */ = {
+		4179DCDF8E6FD606C369B401 /* Nestfeed */ = {
 			isa = PBXGroup;
 			children = (
-				ADD5D1B819E1F38A35B38B59 /* Nestfeed */,
+				D84A2FE97B80604E60A68378 /* ExpoModulesProvider.swift */,
+			);
+			name = Nestfeed;
+			sourceTree = "<group>";
+		};
+		5783DCB53D75210AD046DCD2 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				4179DCDF8E6FD606C369B401 /* Nestfeed */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
@@ -92,8 +100,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				E7651BED618ED55339683F62 /* Pods */,
-				7CD62133CCCDB2F198C1C5F3 /* ExpoModulesProviders */,
+				C170007BCF472408F9E288DB /* Pods */,
+				5783DCB53D75210AD046DCD2 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -108,14 +116,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		ADD5D1B819E1F38A35B38B59 /* Nestfeed */ = {
-			isa = PBXGroup;
-			children = (
-				CDC86719B962B0DA408465A7 /* ExpoModulesProvider.swift */,
-			);
-			name = Nestfeed;
-			sourceTree = "<group>";
-		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
@@ -125,11 +125,11 @@
 			path = Nestfeed/Supporting;
 			sourceTree = "<group>";
 		};
-		E7651BED618ED55339683F62 /* Pods */ = {
+		C170007BCF472408F9E288DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				F2502DD07EE71F1476D1FA85 /* Pods-Nestfeed.debug.xcconfig */,
-				0C324DAEA8D16867142D8537 /* Pods-Nestfeed.release.xcconfig */,
+				FF379E7B457892CE222DE1A8 /* Pods-Nestfeed.debug.xcconfig */,
+				7160271414EDE1DF677964D2 /* Pods-Nestfeed.release.xcconfig */,
 			);
 			name = Pods;
 			path = Pods;
@@ -143,15 +143,15 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Nestfeed" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				E2F6DBEAA14B32C09EB09922 /* [Expo] Configure project */,
+				AD4A4DC290DB70F922144C6A /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				905E981FD5024CDDBA483631 /* Upload Debug Symbols to Sentry */,
-				91CDB9E39E3E6961442A6343 /* [CP] Embed Pods Frameworks */,
-				405FE95E86AFAC02E0F41D74 /* [CP-User] [RNGoogleMobileAds] Configuration */,
+				2146426D1E0143F3B801D693 /* Upload Debug Symbols to Sentry */,
+				8AC375FEADCCF81410A5DAA0 /* [CP] Embed Pods Frameworks */,
+				58C6940747054C5D4C723015 /* [CP-User] [RNGoogleMobileAds] Configuration */,
 			);
 			buildRules = (
 			);
@@ -201,7 +201,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				C8825B3787DB6F164CA187CB /* PrivacyInfo.xcprivacy in Resources */,
+				E4AB6581E9E7B93C78B64766 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -223,7 +223,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [[ -f \"$SRCROOT/.xcode.env\" ]]; then\n  source \"$SRCROOT/.xcode.env\"\nfi\nif [[ -f \"$SRCROOT/.xcode.env.local\" ]]; then\n  source \"$SRCROOT/.xcode.env.local\"\nfi\n\n# The project root by default is one level up from the ios directory\nexport PROJECT_ROOT=\"$PROJECT_DIR\"/..\n\nif [[ \"$CONFIGURATION\" = *Debug* ]]; then\n  export SKIP_BUNDLING=1\nfi\nif [[ -z \"$ENTRY_FILE\" ]]; then\n  # Set the entry JS file using the bundler's entry resolution.\n  export ENTRY_FILE=\"$(\"$NODE_BINARY\" -e \"require('expo/scripts/resolveAppEntry')\" \"$PROJECT_ROOT\" ios absolute | tail -n 1)\"\nfi\n\nif [[ -z \"$CLI_PATH\" ]]; then\n  # Use Expo CLI\n  export CLI_PATH=\"$(\"$NODE_BINARY\" --print \"require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })\")\"\nfi\nif [[ -z \"$BUNDLE_COMMAND\" ]]; then\n  # Default Expo CLI command for bundling\n  export BUNDLE_COMMAND=\"export:embed\"\nfi\n\n# Source .xcode.env.updates if it exists to allow\n# SKIP_BUNDLING to be unset if needed\nif [[ -f \"$SRCROOT/.xcode.env.updates\" ]]; then\n  source \"$SRCROOT/.xcode.env.updates\"\nfi\n# Source local changes to allow overrides\n# if needed\nif [[ -f \"$SRCROOT/.xcode.env.local\" ]]; then\n  source \"$SRCROOT/.xcode.env.local\"\nfi\n\nexport SENTRY_DISABLE_AUTO_UPLOAD=true\n/bin/sh \"`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('@sentry/react-native/package.json')) + '/scripts/sentry-xcode.sh'\"`\" \"\"`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'\"`\"\"\n\n";
+			shellScript = "if [[ -f \"$SRCROOT/.xcode.env\" ]]; then\n  source \"$SRCROOT/.xcode.env\"\nfi\nif [[ -f \"$SRCROOT/.xcode.env.local\" ]]; then\n  source \"$SRCROOT/.xcode.env.local\"\nfi\n\n# The project root by default is one level up from the ios directory\nexport PROJECT_ROOT=\"$PROJECT_DIR\"/..\n\nif [[ \"$CONFIGURATION\" = *Debug* ]]; then\n  export SKIP_BUNDLING=1\nfi\nif [[ -z \"$ENTRY_FILE\" ]]; then\n  # Set the entry JS file using the bundler's entry resolution.\n  export ENTRY_FILE=\"$(\"$NODE_BINARY\" -e \"require('expo/scripts/resolveAppEntry')\" \"$PROJECT_ROOT\" ios absolute | tail -n 1)\"\nfi\n\nif [[ -z \"$CLI_PATH\" ]]; then\n  # Use Expo CLI\n  export CLI_PATH=\"$(\"$NODE_BINARY\" --print \"require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })\")\"\nfi\nif [[ -z \"$BUNDLE_COMMAND\" ]]; then\n  # Default Expo CLI command for bundling\n  export BUNDLE_COMMAND=\"export:embed\"\nfi\n\n# Source .xcode.env.updates if it exists to allow\n# SKIP_BUNDLING to be unset if needed\nif [[ -f \"$SRCROOT/.xcode.env.updates\" ]]; then\n  source \"$SRCROOT/.xcode.env.updates\"\nfi\n# Source local changes to allow overrides\n# if needed\nif [[ -f \"$SRCROOT/.xcode.env.local\" ]]; then\n  source \"$SRCROOT/.xcode.env.local\"\nfi\n\nexport SENTRY_DISABLE_AUTO_UPLOAD=true\n/bin/sh \"`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('@sentry/react-native/package.json')) + '/scripts/sentry-xcode.sh'\"`\" \"`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'\"`\"\n\n";
 		};
 		08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -247,7 +247,21 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		405FE95E86AFAC02E0F41D74 /* [CP-User] [RNGoogleMobileAds] Configuration */ = {
+		2146426D1E0143F3B801D693 /* Upload Debug Symbols to Sentry */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Upload Debug Symbols to Sentry";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export SENTRY_DISABLE_AUTO_UPLOAD=true\nXCODE_ENV_DIR=\"${PODFILE_DIR:-${PODS_ROOT:+$PODS_ROOT/..}}\"\nXCODE_ENV_PATH=\"${XCODE_ENV_DIR:-$SRCROOT}/.xcode.env\"\n[ -f \"$XCODE_ENV_PATH\" ] && . \"$XCODE_ENV_PATH\"\n[ -f \"$XCODE_ENV_PATH.local\" ] && . \"$XCODE_ENV_PATH.local\"\n/bin/sh \"`\"${NODE_BINARY:-node}\" --print \"require('path').dirname(require.resolve('@sentry/react-native/package.json')) + '/scripts/sentry-xcode-debug-files.sh'\"`\"";
+		};
+		58C6940747054C5D4C723015 /* [CP-User] [RNGoogleMobileAds] Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -284,6 +298,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/OpenObserveCrashReporting/OpenObserveCrashReporting.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/OpenObserveRUM/OpenObserveRUM.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNSVG/RNSVGFilters.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RNWorklets/RNWorklets_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-cxxreact/React-cxxreact_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-timing/React-timing_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ReactNativeEnrichedMarkdown/RaTeXCoreFonts.bundle",
@@ -307,6 +322,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/OpenObserveCrashReporting.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/OpenObserveRUM.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNSVGFilters.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNWorklets_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-cxxreact_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/React-timing_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RaTeXCoreFonts.bundle",
@@ -317,21 +333,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Nestfeed/Pods-Nestfeed-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		905E981FD5024CDDBA483631 /* Upload Debug Symbols to Sentry */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Upload Debug Symbols to Sentry";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "export SENTRY_DISABLE_AUTO_UPLOAD=true\n/bin/sh \"`${NODE_BINARY:-node} --print \"require('path').dirname(require.resolve('@sentry/react-native/package.json')) + '/scripts/sentry-xcode-debug-files.sh'\"`\"";
-		};
-		91CDB9E39E3E6961442A6343 /* [CP] Embed Pods Frameworks */ = {
+		8AC375FEADCCF81410A5DAA0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -363,7 +365,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Nestfeed/Pods-Nestfeed-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E2F6DBEAA14B32C09EB09922 /* [Expo] Configure project */ = {
+		AD4A4DC290DB70F922144C6A /* [Expo] Configure project */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -396,7 +398,7 @@
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */,
-				4B58B754A7DD6D90BED98E0B /* ExpoModulesProvider.swift in Sources */,
+				24A05F6667E1825DADFBDF1D /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -405,7 +407,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F2502DD07EE71F1476D1FA85 /* Pods-Nestfeed.debug.xcconfig */;
+			baseConfigurationReference = FF379E7B457892CE222DE1A8 /* Pods-Nestfeed.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -413,10 +415,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = UM6SZWPURL;
 				ENABLE_BITCODE = NO;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"FB_SONARKIT_ENABLED=1",
-				);
 				INFOPLIST_FILE = Nestfeed/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -443,7 +441,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0C324DAEA8D16867142D8537 /* Pods-Nestfeed.release.xcconfig */;
+			baseConfigurationReference = 7160271414EDE1DF677964D2 /* Pods-Nestfeed.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -542,6 +540,7 @@
 					"${PODS_ROOT}/React-featureflags",
 					"${PODS_ROOT}/React-renderercss",
 					"${PODS_ROOT}/React-cxxstableapi",
+					"${PODS_ROOT}/React-debug",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -629,6 +628,7 @@
 					"${PODS_ROOT}/React-featureflags",
 					"${PODS_ROOT}/React-renderercss",
 					"${PODS_ROOT}/React-cxxstableapi",
+					"${PODS_ROOT}/React-debug",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (

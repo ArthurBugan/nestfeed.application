@@ -16,7 +16,6 @@ export interface SearchFieldProps
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
-  /** Leading icon (default 'lucide:search'). */
   icon?: string;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -24,10 +23,6 @@ export interface SearchFieldProps
   rightElement?: ReactNode;
 }
 
-/**
- * The one search field (spec 005, FR-P4): fills surface, rounded control,
- * search icon, themed placeholder. Replaces the three competing treatments.
- */
 export const SearchField = forwardRef<React.ElementRef<typeof TextInput>, SearchFieldProps>(function SearchField(
   {
     value,

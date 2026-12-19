@@ -2,8 +2,6 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { Input } from '@/components/Input';
 
-// Precise heroui-native mocks: Input maps to a real RN TextInput so keyboard
-// props and events can be asserted; the compound field parts render children.
 jest.mock('heroui-native', () => {
   const RN = require('react-native');
   const ReactLib = require('react');
@@ -23,7 +21,6 @@ jest.mock('heroui-native', () => {
   };
 });
 
-// Isolate from the theme provider stack: the component only needs `isDark`.
 jest.mock('@/theme/ThemeProvider', () => {
   const React = require('react');
   return {

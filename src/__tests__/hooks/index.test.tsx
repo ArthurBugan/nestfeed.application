@@ -15,7 +15,6 @@ describe('Hooks Index', () => {
 
   it('should have expected hook names', () => {
     const hookNames = Object.keys(hooks);
-    // These are the actual named exports from the hooks
     const expectedHooks = [
       'useCurrentUser',
       'useLogin',

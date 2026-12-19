@@ -1,22 +1,10 @@
-/**
- * Regression test for OAuth callback token parsing bug.
- *
- * The handleCallback function must extract the token from the URL query
- * parameters, not treat the entire URL as the token.
- *
- * Bug: handleCallback was doing `const token = url;` instead of parsing
- * the token from the URL query string.
- */
 describe('OAuth callback URL parsing', () => {
   it('should extract token from OAuth callback URL', () => {
-    // Example OAuth callback URL format
     const callbackUrl = 'nestfeed://oauth?provider=google&token=jwt-token-abc123';
 
-    // Parse the URL to extract the token
     const urlObj = new URL(callbackUrl);
     const token = urlObj.searchParams.get('token');
 
-    // Token should be extracted correctly
     expect(token).toBe('jwt-token-abc123');
     expect(token).not.toBe(callbackUrl);
   });

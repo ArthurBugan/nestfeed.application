@@ -13,7 +13,6 @@ import { IconifyIcon } from '@/components/IconifyIcon';
 import { Input } from '@/components/Input';
 import { tap } from '@/theme/haptics';
 
-/** Small uppercase group caption used above each settings group. */
 function SectionLabel({ title, danger = false }: { title: string; danger?: boolean }) {
   return (
     <View className="px-1 pb-1">
@@ -68,7 +67,6 @@ export default function SettingsScreen() {
     <Screen scroll edges={['top', 'bottom']}>
       <ScreenHeader title="Settings" className="pt-4" />
 
-      {/* Account */}
       <ListGroup className="mt-4">
         <SectionLabel title="Account" />
         <ListRow
@@ -85,7 +83,6 @@ export default function SettingsScreen() {
         />
       </ListGroup>
 
-      {/* Preferences */}
       <ListGroup className="mt-6">
         <SectionLabel title="Preferences" />
         <ListRow
@@ -102,7 +99,6 @@ export default function SettingsScreen() {
         />
       </ListGroup>
 
-      {/* Support */}
       <ListGroup className="mt-6">
         <SectionLabel title="Support" />
         <ListRow
@@ -117,7 +113,6 @@ export default function SettingsScreen() {
         />
       </ListGroup>
 
-      {/* Danger Zone */}
       <ListGroup className="mt-6">
         <SectionLabel title="Danger Zone" danger />
         <ListRow
@@ -141,7 +136,6 @@ export default function SettingsScreen() {
         className="mt-6 mb-8"
       />
 
-      {/* Delete Account Confirmation Sheet */}
       <Sheet open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Delete Account?">
         <View className="items-center mb-4">
           <View className="w-14 h-14 bg-danger/10 rounded-2xl items-center justify-center mb-3">

@@ -13,10 +13,8 @@ import {
   AppOpenAd
 } from 'react-native-google-mobile-ads';
 
-// Disable ads flag for testing
 const ADS_DISABLED = process.env.EXPO_PUBLIC_DISABLE_ADS === 'true';
 
-// Configure Ad Units
 const BANNER_AD_UNIT_ID = __DEV__ 
   ? TestIds.BANNER 
   : Platform.select({
@@ -45,7 +43,6 @@ const APP_OPEN_AD_UNIT_ID = __DEV__
       android: 'ca-app-pub-4077364511521347/8980795642'
     });
 
-
 export const openAppAd = () => {
   return new Promise((resolve) => {
     if (ADS_DISABLED) {
@@ -67,15 +64,13 @@ export const openAppAd = () => {
 
     appOpenAd.addAdEventListener(AdEventType.ERROR, (error) => {
       console.error('App open ad error', error);
-      resolve(false); // Resolve false so the app can continue
+      resolve(false);
     });
 
-    // Begin loading
     appOpenAd.load();
   });
 };
 
-// Rewarded Ad Management
 export const loadRewardedAd = () => {
   return new Promise((resolve) => {
     if (ADS_DISABLED) {
@@ -93,7 +88,6 @@ export const loadRewardedAd = () => {
 
     rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, reward => {
       console.log('User earned reward of ', reward);
-      // Handle user reward
     });
 
     rewarded.addAdEventListener(AdEventType.CLOSED, () => {
@@ -102,15 +96,13 @@ export const loadRewardedAd = () => {
 
     rewarded.addAdEventListener(AdEventType.ERROR, (error) => {
       console.error('Rewarded ad error', error);
-      resolve(false); // Resolve false so the app can continue
+      resolve(false);
     });
 
-    // Begin loading
     rewarded.load();
   });
 };
 
-// Interstitial Ad Management
 export const loadInterstitial = () => {
   return new Promise((resolve) => {
     if (ADS_DISABLED) {
@@ -135,7 +127,6 @@ export const loadInterstitial = () => {
       resolve(false);
     });
 
-    // Begin loading
     interstitial.load();
   });
 };
@@ -156,7 +147,6 @@ const AdMobManager = ({ style }: { style?: any }) => {
     return () => { cancelled = true; };
   }, []);
 
-  // Banner Ad Component
   const BannerAdComponent = () => (
     <BannerAd
       unitId={BANNER_AD_UNIT_ID}
@@ -201,7 +191,6 @@ export const InlineAd = ({ style }: { style?: any }) => {
   );
 };
 
-// Attach methods to AdMobManager for easier access
 AdMobManager.loadRewardedAd = loadRewardedAd;
 AdMobManager.loadInterstitial = loadInterstitial;
 AdMobManager.openAppAd = openAppAd;

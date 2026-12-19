@@ -34,7 +34,7 @@ const TINT_SOFT: Record<Tint, ThemeColorKey> = {
   lime: 'lime-soft',
   success: 'success-soft',
   warning: 'warning-soft',
-  rose: 'danger-soft',
+  rose: 'rose-soft',
 };
 
 const TINT_ICON: Record<Tint, ThemeColorKey> = {
@@ -74,10 +74,10 @@ export default function DashboardHome() {
     () => [
       { label: 'Groups', icon: 'lucide:folder', route: '/groups', count: dashboard?.groups ?? null, tint: 'accent' },
       { label: 'Channels', icon: 'lucide:tv', route: '/channels', count: dashboard?.channels ?? null, tint: 'teal' },
-      { label: 'Animes', icon: 'lucide:film', route: '/animes', count: dashboard?.animes ?? null, tint: 'lime' },
+      { label: 'Animes', icon: 'lucide:film', route: '/animes', count: dashboard?.animes ?? dashboard?.animeChannels ?? null, tint: 'lime' },
       { label: 'Websites', icon: 'lucide:link', route: '/websites', count: dashboard?.websites ?? null, tint: 'success' },
-      { label: 'Group Shelf', icon: 'lucide:layers', route: '/groupshelf', count: null, tint: 'warning' },
-      { label: 'Share Links', icon: 'lucide:share-2', route: '/share-links', count: null, tint: 'rose' },
+      { label: 'Group Shelf', icon: 'lucide:layers', route: '/groupshelf', tint: 'warning' },
+      { label: 'Share Links', icon: 'lucide:share-2', route: '/share-links', tint: 'rose' },
     ],
     [dashboard]
   );
@@ -87,10 +87,7 @@ export default function DashboardHome() {
   const actions = useMemo(
     () => [
       { label: 'New Group', icon: 'lucide:folder-plus', route: '/groups/new' },
-      { label: 'Channels', icon: 'lucide:tv', route: '/channels' },
-      { label: 'Animes', icon: 'lucide:film', route: '/animes' },
-      { label: 'Websites', icon: 'lucide:globe', route: '/websites' },
-      { label: 'Import', icon: 'lucide:youtube', route: '/import-youtube' },
+      { label: 'Import from YouTube', icon: 'lucide:youtube', route: '/import-youtube' },
     ],
     []
   );
@@ -112,7 +109,11 @@ export default function DashboardHome() {
           icon={hasThumbnail ? undefined : 'lucide:film'}
           iconTint="accent"
           title={item.name}
-          subtitle={item.groupName ? `In ${item.groupName}` : item.description || undefined}
+          subtitle={
+            item.groupName && item.groupName !== item.name
+              ? `In ${item.groupName}`
+              : item.description || undefined
+          }
           chevron
           onPress={() => router.push(`/animes/change-group/${item.id}`)}
           accessibilityLabel={`Anime: ${item.name}`}
@@ -127,11 +128,10 @@ export default function DashboardHome() {
       <View
         style={{
           paddingTop: insets.top,
-          paddingLeft: insets.left,
-          paddingRight: insets.right,
+          paddingLeft: insets.left + 20,
+          paddingRight: insets.right + 20,
           paddingBottom: 16,
         }}
-        className="px-5"
       >
         <View className="pt-4">
           <ScreenHeader
@@ -141,9 +141,8 @@ export default function DashboardHome() {
           />
         </View>
 
-        {/* Shortcut bento grid (P7) — 2 columns, no off-palette gradients */}
         <View className="mt-4">
-          <View className="flex-row flex-wrap justify-between gap-x-3">
+          <View className="flex-row flex-wrap justify-between gap-y-3">
             {shortcuts.map((s) => (
               <PressableScale
                 key={s.label}
@@ -168,16 +167,21 @@ export default function DashboardHome() {
                     color={getThemeColor(TINT_ICON[s.tint], isDark)}
                   />
                 </View>
-                <Text className="text-2xl font-bold text-foreground mt-3">
-                  {formatCount(s.count)}
-                </Text>
-                <Text className="text-sm text-muted mt-0.5">{s.label}</Text>
+                {s.count !== undefined ? (
+                  <>
+                    <Text className="text-2xl font-bold text-foreground mt-3">
+                      {formatCount(s.count)}
+                    </Text>
+                    <Text className="text-sm text-muted mt-0.5">{s.label}</Text>
+                  </>
+                ) : (
+                  <Text className="text-base font-semibold text-foreground mt-3">{s.label}</Text>
+                )}
               </PressableScale>
             ))}
           </View>
         </View>
 
-        {/* Quick actions */}
         <View className="mt-6">
           <Text className="text-sm font-semibold text-muted uppercase tracking-wider mb-3">
             Quick Actions
@@ -194,7 +198,6 @@ export default function DashboardHome() {
           </View>
         </View>
 
-        {/* Recently added content */}
         {recentAnimes.length > 0 && (
           <View className="mt-6">
             <View className="flex-row items-center justify-between mb-3">

@@ -45,7 +45,6 @@ export const channelsApi = {
     return apiClient.post<Channel>('/api/v2/channels', data);
   },
 
-  /** v3 in-group channel create — the only non-destructive create path. */
   createInGroup: async (
     groupId: string,
     data: { channelId?: string; name: string; thumbnail?: string; url?: string; contentType?: string }

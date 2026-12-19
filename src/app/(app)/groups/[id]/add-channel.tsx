@@ -315,7 +315,6 @@ export default function AddChannelToGroupScreen() {
           />
         </View>
 
-        {/* Tabs with per-tab selection count badges */}
         <View className="mx-5 mt-4 mb-3 relative">
           <SegmentedControl
             options={TABS.map((tab) => ({ value: tab.key, label: tab.label }))}
@@ -327,8 +326,6 @@ export default function AddChannelToGroupScreen() {
               const count = tab.key === 'youtube' ? selectedYoutubeIds.size
                 : tab.key === 'anime' ? selectedAnimeIds.size
                 : selectedWebsiteIds.size;
-              // Always render the flex-1 slot so badges stay aligned over
-              // their own segment; only the badge itself is conditional.
               return (
                 <View key={`${tab.key}-count`} className="flex-1 items-end justify-center pr-1">
                   {count > 0 && (
@@ -403,7 +400,6 @@ export default function AddChannelToGroupScreen() {
         </View>
       </Screen>
 
-      {/* Absolute bottom save bar */}
       <View
         className="absolute bottom-0 left-0 right-0 bg-surface border-t border-border px-5 pt-3"
         style={{ paddingBottom: insets.bottom + 12 }}

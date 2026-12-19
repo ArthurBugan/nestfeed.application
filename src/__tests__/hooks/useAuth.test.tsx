@@ -89,7 +89,7 @@ describe('useAuth Hooks', () => {
 
     it('should have correct loading state', () => {
       const { authApi } = require('@/api/endpoints');
-      (authApi.login as jest.Mock).mockReturnValue(new Promise(() => {})); // Never resolves
+      (authApi.login as jest.Mock).mockReturnValue(new Promise(() => {}));
 
       const { result } = renderHook(() => useLogin(), { wrapper: createWrapper() });
 

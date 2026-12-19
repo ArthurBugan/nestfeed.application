@@ -40,7 +40,6 @@ export default function GroupOverviewScreen() {
         text: 'Delete',
         style: 'destructive',
         onPress: async () => {
-          // TODO: call delete API
           router.replace('/groups');
         },
       },
@@ -84,7 +83,6 @@ export default function GroupOverviewScreen() {
         }
       />
 
-      {/* Group Header */}
       <View className="flex-row items-start gap-4 mt-5 mb-5">
         <View className="w-16 h-16 rounded-2xl items-center justify-center bg-accent">
           <IconifyIcon name={getGroupIcon(group.icon)} size={32} className="text-accent-foreground" />
@@ -101,14 +99,12 @@ export default function GroupOverviewScreen() {
         </View>
       </View>
 
-      {/* Description */}
       {group.description && (
         <Card className="mb-5">
           <Text className="text-muted text-sm leading-relaxed">{group.description}</Text>
         </Card>
       )}
 
-      {/* Action Buttons */}
       <View className="flex-row gap-3 mb-6">
         <Button
           label="Add Channel"
@@ -134,7 +130,6 @@ export default function GroupOverviewScreen() {
         />
       </View>
 
-      {/* Channels */}
       {group.channels && group.channels.length > 0 && (
         <View className="mb-6">
           <View className="flex-row items-center justify-between mb-3">
@@ -169,7 +164,6 @@ export default function GroupOverviewScreen() {
         </View>
       )}
 
-      {/* Bottom actions */}
       <View className="pb-6 gap-3">
         <Button
           label="Edit Group"

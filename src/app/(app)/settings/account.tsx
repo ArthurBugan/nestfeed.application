@@ -16,7 +16,6 @@ import { getThemeColor } from '@/theme/themeColors';
 import { useTheme } from '@/theme/ThemeProvider';
 import { tap } from '@/theme/haptics';
 
-/** Up to two uppercase initials for the profile avatar fallback. */
 const initialsFor = (name: string) =>
   name
     .trim()
@@ -71,7 +70,6 @@ export default function AccountSettingsScreen() {
         }
       />
 
-      {/* Profile Card */}
       <Card className="mb-6 items-center">
         <View className="relative mb-4">
           <Avatar size="lg" alt={user?.name || 'Signed in user'}>
@@ -85,7 +83,6 @@ export default function AccountSettingsScreen() {
         <Text className="text-sm text-muted">{user?.email}</Text>
       </Card>
 
-      {/* Personal Information */}
       <View className="px-1 pb-1">
         <Text className="text-xs font-semibold text-muted uppercase tracking-wider">
           Personal Information
@@ -104,7 +101,6 @@ export default function AccountSettingsScreen() {
         </View>
       </Card>
 
-      {/* Security */}
       <ListGroup className="mb-6">
         <View className="px-1 pb-1">
           <Text className="text-xs font-semibold text-muted uppercase tracking-wider">Security</Text>
@@ -134,7 +130,6 @@ export default function AccountSettingsScreen() {
         />
       </ListGroup>
 
-      {/* Danger Zone */}
       <ListGroup className="mb-6">
         <View className="px-1 pb-1">
           <Text className="text-xs font-semibold text-danger uppercase tracking-wider">

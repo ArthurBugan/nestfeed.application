@@ -10,7 +10,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/states';
 import { FlashList } from '@shopify/flash-list';
 import { getThemeColor } from '@/theme/themeColors';
 import { tap } from '@/theme/haptics';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { HeaderAction, ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SearchField } from '@/components/ui/SearchField';
 import { ListRow } from '@/components/ui/ListRow';
 import { PressableScale } from '@/components/ui/PressableScale';
@@ -27,7 +27,6 @@ export default function ChannelsListScreen() {
   const insets = useSafeAreaInsets();
   const [search, setSearch] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
-  /** Spec 008 FR-A2: wide windows (iPad) show the tapped channel inline. */
   const isWide = useTwoPane();
   const [selectedChannel, setSelectedChannel] = useState<Channel | null>(null);
 
@@ -40,7 +39,6 @@ export default function ChannelsListScreen() {
     refetch,
     setIsActive,
   } = useChannelsInfinite({ limit: 20, search });
-
 
   useFocusEffect(
     useCallback(() => {
@@ -73,7 +71,7 @@ export default function ChannelsListScreen() {
 
     return (
       <ListRow
-        className="mx-4 mb-2"
+        className="mx-5 mb-2"
         leading={
           hasThumbnail ? (
             <Image
@@ -84,8 +82,7 @@ export default function ChannelsListScreen() {
         }
         icon={hasThumbnail ? undefined : 'lucide:tv'}
         title={item.name}
-        subtitle={item.description || undefined}
-        value={item.groupName || undefined}
+        subtitle={item.groupName || item.description || undefined}
         onPress={() =>
           isWide
             ? setSelectedChannel(item)
@@ -106,18 +103,19 @@ export default function ChannelsListScreen() {
   }, [isFetchingNextPage, isDark]);
 
   const headerComponent = (
-    <View className="px-4">
-      <View className="pt-4 pb-2 flex-row items-center justify-between">
-        <ScreenHeader title="Channels" leading="none" className="flex-1" />
-        <PressableScale
-          onPress={() => router.push('/import-youtube')}
-          accessible
-          accessibilityRole="button"
-          accessibilityLabel="Import channels from YouTube"
-          className="w-11 h-11 rounded-full bg-accent-soft items-center justify-center"
-        >
-          <IconifyIcon name="lucide:youtube" size={20} color={getThemeColor('accent', isDark)} />
-        </PressableScale>
+    <View className="px-5">
+      <View className="pt-4 pb-2">
+        <ScreenHeader
+          title="Channels"
+          leading="none"
+          right={
+            <HeaderAction
+              icon="lucide:youtube"
+              accessibilityLabel="Import channels from YouTube"
+              onPress={() => router.push('/import-youtube')}
+            />
+          }
+        />
       </View>
       <View className="mb-4">
         <SearchField
@@ -217,7 +215,6 @@ export default function ChannelsListScreen() {
   );
 }
 
-/** Inline right-pane overview for the selected channel (spec 008 FR-A2). */
 function ChannelOverview({ channel, onChangeGroup }: { channel: Channel; onChangeGroup: () => void }) {
   const thumbnail = channel.thumbnail || (channel as { imageUrl?: string }).imageUrl;
 

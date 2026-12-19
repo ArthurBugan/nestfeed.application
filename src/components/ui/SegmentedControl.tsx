@@ -15,10 +15,6 @@ export interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
-/**
- * Segmented control (spec 005, FR-P7): pressed-spring feedback, haptic tick
- * on change, elevated selected pill. Generic over the value union.
- */
 export function SegmentedControl<T extends string>({
   options,
   value,

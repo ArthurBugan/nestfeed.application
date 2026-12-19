@@ -47,6 +47,19 @@ export default function GroupDetailTabs() {
         }}
       />
       <Tabs.Screen
+        name="videos"
+        options={{
+          title: 'Videos',
+          tabBarIcon: ({ focused }) => (
+            <IconifyIcon
+              name="lucide:play-circle"
+              size={22}
+              color={focused ? activeColor : inactiveColor}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="subgroups"
         options={{
           title: 'Subgroups',

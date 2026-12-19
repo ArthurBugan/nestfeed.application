@@ -6,25 +6,16 @@ import { getThemeColor } from '@/theme/themeColors';
 
 export interface ScreenProps {
   children: ReactNode;
-  /** Extra classes for the scroll content container. */
   className?: string;
-  /** Which safe-area edges to pad (default: bottom only; headers handle top). */
   edges?: ('top' | 'bottom' | 'left' | 'right')[];
-  /** Wrap children in a ScrollView. */
   scroll?: boolean;
-  /** Pull-to-refresh support (implies scroll). */
   refreshing?: boolean;
   onRefresh?: () => void;
-  /** Horizontal padding of the content container (default px-5 rhythm). */
   padded?: boolean;
   contentContainerStyle?: StyleProp<ViewStyle>;
   testID?: string;
 }
 
-/**
- * Unified screen shell (spec 005, FR-P1): one safe-area pattern for the
- * whole app, themed background, optional scroll + pull-to-refresh.
- */
 export function Screen({
   children,
   className = '',
@@ -39,9 +30,6 @@ export function Screen({
   const { isDark } = useTheme();
   const insets = useSafeAreaInsets();
 
-  // Plain View root with explicit flex + per-edge inset padding. A
-  // SafeAreaView root collapses to a zero-height (unpainted) subtree when it
-  // is mounted directly inside the native tab content host.
   const edgePadding = {
     paddingTop: edges.includes('top') ? insets.top : 0,
     paddingBottom: edges.includes('bottom') ? insets.bottom : 0,

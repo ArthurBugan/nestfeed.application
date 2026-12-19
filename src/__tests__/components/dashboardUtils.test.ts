@@ -36,9 +36,9 @@ describe('dashboardUtils.latestAnimes', () => {
     expect(latestAnimes(input, 2).map((x) => x.id)).toEqual(['d', 'c']);
   });
 
-  it('drops entries without an updatedAt and returns empty for no input', () => {
+  it('keeps undated entries after dated ones and returns empty for no input', () => {
     const input = [a('no-date'), a('dated', '2026-06-01T00:00:00Z')];
-    expect(latestAnimes(input, 5).map((x) => x.id)).toEqual(['dated']);
+    expect(latestAnimes(input, 5).map((x) => x.id)).toEqual(['dated', 'no-date']);
     expect(latestAnimes([], 3)).toEqual([]);
   });
 });

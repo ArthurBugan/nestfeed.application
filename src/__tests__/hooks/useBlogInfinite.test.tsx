@@ -104,7 +104,6 @@ describe('useBlogInfinite', () => {
         result.current.setSearch('react');
       });
 
-      // Note: search state update is batched, so we need to wait
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
       });

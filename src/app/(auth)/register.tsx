@@ -85,7 +85,6 @@ export default function RegisterScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          {/* Brand Hero */}
           <View className="flex-row items-center gap-2.5 mb-8">
             <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
               <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
@@ -93,7 +92,6 @@ export default function RegisterScreen() {
             <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
           </View>
 
-          {/* Back button */}
           <PressableScale
             onPress={() => router.back()}
             className="w-10 h-10 rounded-full items-center justify-center mb-8 bg-surface"
@@ -105,13 +103,11 @@ export default function RegisterScreen() {
             <IconifyIcon name="lucide:arrow-left" size={20} color={getThemeColor('foreground', isDark)} />
           </PressableScale>
 
-          {/* Header */}
           <View className="mb-8">
             <Text className="text-xl font-bold text-foreground mb-1">Create Account</Text>
             <Text className="text-base text-muted">Join us today and start organizing</Text>
           </View>
 
-          {/* Form */}
           <View className="mb-8">
             <Input
               ref={nameInputRef}
@@ -159,14 +155,12 @@ export default function RegisterScreen() {
             />
           </View>
 
-          {/* Divider */}
           <View className="flex-row items-center my-6">
             <View className="flex-1 h-px bg-border" />
             <Text className="text-muted text-sm mx-4">or continue with</Text>
             <View className="flex-1 h-px bg-border" />
           </View>
 
-          {/* Social Login */}
           <View className="gap-3 mb-6">
             <PressableScale
               className="bg-white flex-row items-center rounded-xl p-3.5 border border-black/10"
@@ -213,7 +207,6 @@ export default function RegisterScreen() {
             />
           </View>
 
-          {/* Sign In Link */}
           <View className="flex-row justify-center pb-8 items-center">
             <Text className="text-muted text-sm">Already have an account? </Text>
             <PressableScale

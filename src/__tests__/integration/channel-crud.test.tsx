@@ -165,7 +165,6 @@ describe('Integration Tests - Channel CRUD', () => {
       (channelsApi.update as jest.Mock).mockResolvedValueOnce(mockUpdatedChannel);
       (channelsApi.delete as jest.Mock).mockResolvedValueOnce(undefined);
 
-      // Create
       const createHook = renderHook(() => useCreateChannel(), { wrapper: createWrapper() });
       await act(async () => {
         await createHook.result.current.mutateAsync({
@@ -177,14 +176,12 @@ describe('Integration Tests - Channel CRUD', () => {
       });
       expect(createHook.result.current.isSuccess).toBe(true);
 
-      // Update
       const updateHook = renderHook(() => useUpdateChannel(), { wrapper: createWrapper() });
       await act(async () => {
         await updateHook.result.current.mutateAsync({ id: '1', data: { id: '1', name: 'Updated Channel' } });
       });
       expect(updateHook.result.current.isSuccess).toBe(true);
 
-      // Delete
       const deleteHook = renderHook(() => useDeleteChannel(), { wrapper: createWrapper() });
       await act(async () => {
         await deleteHook.result.current.mutateAsync('1');

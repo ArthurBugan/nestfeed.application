@@ -65,7 +65,6 @@ describe('App Store', () => {
       useAppStore.getState().setFontSize('large');
 
       expect(useAppStore.getState().fontSize).toBe('large');
-      // Persist middleware writes the partialized slice on change.
       expect(AsyncStorage.setItem).toHaveBeenCalledWith(
         'app-display-prefs',
         expect.stringContaining('"fontSize":"large"')

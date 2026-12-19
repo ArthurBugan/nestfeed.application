@@ -1,23 +1,3 @@
-/**
- * Patches uniwind's native store so CSS-variable theme overrides don't crash.
- *
- * Why: `Object.assign` always performs strict-mode assignment, and uniwind's
- * `reinit` copies each theme's variable map onto a prototype-chained clone
- * (`Object.create(baseVars)`). When a key exists as a *getter-only accessor*
- * on the prototype (uniwind.css's regenerated `@theme { --background: unset; … }`
- * defaults are emitted as lazy getters for the base vars), that assignment
- * throws: `Cannot set property '--background' which has only a getter`.
- * Every app that overrides one of those vars in a theme (heroui-native setups
- * always do, e.g. `@variant light { --background: … }`) crashes at boot in dev.
- *
- * The fix copies property *descriptors* (getters stay lazy) instead of using
- * Object.assign, in two places in uniwind/src/core/native/store.ts:
- *   1. `reinit`   — theme maps onto their per-theme clone
- *   2. `resolveStyles` — scoped runtime variables onto the overlay clone
- *
- * Idempotent: exits 0 without changes when the patch marker already exists.
- * Runs automatically via the `postinstall` npm script.
- */
 const fs = require('fs');
 const path = require('path');
 
@@ -36,7 +16,6 @@ if (!fs.existsSync(storePath)) {
 const source = fs.readFileSync(storePath, 'utf8');
 
 if (source.includes('mergeVarDescriptors')) {
-  // Already patched.
   process.exit(0);
 }
 

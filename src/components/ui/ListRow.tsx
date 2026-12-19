@@ -9,25 +9,19 @@ import { getThemeColor, type ThemeColorKey } from '@/theme/themeColors';
 export interface ListRowProps {
   title: string;
   subtitle?: string;
-  /** Leading icon in a tinted tile (iconify name). */
   icon?: IconifyIconProps['name'];
-  /** Tile background tint (default: `default` token). */
   iconTint?: 'default' | 'accent' | 'danger' | 'success' | 'warning';
-  /** Leading element overriding the icon tile (e.g. an Avatar). */
   leading?: ReactNode;
-  /** Trailing text value (right-aligned, muted). */
   value?: string;
-  /** Trailing element (switch, chevron, badge…). */
   trailing?: ReactNode;
   onPress?: () => void;
-  /** Show the chevron affordance (default: true when onPress). */
   chevron?: boolean;
   className?: string;
-  /** Render the trailing Switch bound to these props. */
   switchValue?: boolean;
   onSwitchChange?: (value: boolean) => void;
   accessibilityLabel?: string;
   testID?: string;
+  destructive?: boolean;
 }
 
 const TINTS = {
@@ -38,7 +32,6 @@ const TINTS = {
   warning: 'warning',
 } as const;
 
-/** Foreground token that reads correctly on each tile tint. */
 const TINT_FOREGROUND = {
   default: 'default-foreground',
   accent: 'accent-foreground',
@@ -47,11 +40,6 @@ const TINT_FOREGROUND = {
   warning: 'warning-foreground',
 } as const satisfies Record<keyof typeof TINTS, ThemeColorKey>;
 
-/**
- * Unified list/settings row (spec 005, FR-P6): icon tile + title + subtitle +
- * value/chevron/switch. Replaces the ~20 hand-rolled settings rows and the
- * divergent list-row styles.
- */
 export function ListRow({
   title,
   subtitle,
@@ -67,8 +55,11 @@ export function ListRow({
   onSwitchChange,
   accessibilityLabel,
   testID,
+  destructive = false,
 }: ListRowProps) {
   const { isDark } = useTheme();
+  const shownSubtitle =
+    subtitle && subtitle.trim().toLowerCase() !== title.trim().toLowerCase() ? subtitle : undefined;
   const showChevron = chevron ?? (!!onPress && !trailing && switchValue === undefined);
 
   const content = (
@@ -88,12 +79,12 @@ export function ListRow({
         ) : null)}
 
       <View className="flex-1 min-w-0">
-        <Text numberOfLines={1} className="text-base text-foreground">
+        <Text numberOfLines={1} className={`text-base ${destructive ? 'text-danger font-medium' : 'text-foreground'}`}>
           {title}
         </Text>
-        {subtitle ? (
+        {shownSubtitle ? (
           <Text numberOfLines={2} className="text-sm text-muted mt-0.5">
-            {subtitle}
+            {shownSubtitle}
           </Text>
         ) : null}
       </View>
@@ -116,7 +107,7 @@ export function ListRow({
     </>
   );
 
-  const rowClass = `flex-row items-center gap-3 px-4 py-3.5 bg-surface rounded-card ${className}`;
+  const rowClass = `flex-row items-center gap-3 px-4 py-3.5 bg-surface border border-border rounded-card ${className}`;
 
   if (onPress) {
     return (
@@ -140,7 +131,6 @@ export function ListRow({
   );
 }
 
-/** Group of rows in one card (settings sections). */
 export function ListGroup({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <View className={`gap-2 ${className}`}>{children}</View>;
 }

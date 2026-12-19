@@ -84,7 +84,6 @@ export default function LoginScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          {/* Brand Hero */}
           <View className="flex-row items-center gap-2.5 mb-8">
             <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
               <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
@@ -92,13 +91,11 @@ export default function LoginScreen() {
             <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
           </View>
 
-          {/* Header */}
           <View className="mb-8">
             <Text className="text-xl font-bold text-foreground mb-1">Welcome Back</Text>
             <Text className="text-base text-muted">Sign in to continue to Nestfeed</Text>
           </View>
 
-          {/* Email/Password Form */}
           <View className="mb-8">
             <Input
               label="Email"
@@ -136,7 +133,6 @@ export default function LoginScreen() {
             />
           </View>
 
-          {/* Forgot Password */}
           <View className="items-center mb-8">
             <PressableScale
               onPress={() => router.push('/(auth)/forgot-password')}
@@ -150,14 +146,12 @@ export default function LoginScreen() {
             </PressableScale>
           </View>
 
-          {/* Divider */}
           <View className="flex-row items-center my-6">
             <View className="flex-1 h-px bg-border" />
             <Text className="text-muted text-sm mx-4">or continue with</Text>
             <View className="flex-1 h-px bg-border" />
           </View>
 
-          {/* Social Login */}
           <View className="gap-3 mb-6">
             <PressableScale
               className="bg-white flex-row items-center rounded-xl p-3.5 border border-black/10"
@@ -204,7 +198,6 @@ export default function LoginScreen() {
             />
           </View>
 
-          {/* Sign Up Link */}
           <View className="flex-row justify-center pb-8 items-center">
             <Text className="text-muted text-sm">Don't have an account? </Text>
             <PressableScale

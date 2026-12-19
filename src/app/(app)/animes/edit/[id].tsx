@@ -29,7 +29,6 @@ export default function EditAnimeScreen() {
       return;
     }
     try {
-      // TODO: call update API
       router.back();
     } catch {
       Alert.alert('Error', 'Failed to update anime');

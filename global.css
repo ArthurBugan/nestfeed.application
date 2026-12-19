@@ -1,20 +1,11 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
-/* NOTE: `@import 'heroui-native/styles'` resolves through the package
-   `exports` map, which uniwind's CSS processor silently skips — dropping every
-   heroui component class (input__input min-height/border, buttons, etc.).
-   Import the file by relative path instead. */
 @import './node_modules/heroui-native/lib/module/styles/index.css';
 
 @source './node_modules/heroui-native/lib';
 
-/* Tailwind v4 only generates utilities from tokens declared in `@theme`.
-   The radius scale MUST be registered here (in addition to the `@layer theme`
-   variables below, which feed the runtime CSS vars) or `rounded-card` /
-   `rounded-tile` are never emitted and every Card/ListRow renders square. */
 @theme {
-  /* Radius scale (specs/001 + 005): control 12 / card 16 / tile 26 / sheet 28 */
   --radius-control: 12px;
   --radius-card: 16px;
   --radius-tile: 26px;
@@ -25,31 +16,18 @@
   :root {
     --radius: 0.75rem;
 
-    /* Typography — Inter (registered in _layout.tsx). Weight utilities
-       (font-medium / font-semibold / font-bold) map to the real Inter
-       weights instead of RN's synthesized bold. */
     --font-sans: 'Inter-Regular', system-ui, sans-serif;
     --font-medium: 'Inter-Medium', system-ui, sans-serif;
     --font-semibold: 'Inter-SemiBold', system-ui, sans-serif;
     --font-bold: 'Inter-Bold', system-ui, sans-serif;
 
-    /* Radius scale (specs/001 + 005): control 12 / card 16 / tile 26 / sheet 28 */
     --radius-control: 12px;
     --radius-card: 16px;
     --radius-tile: 26px;
     --radius-sheet: 28px;
 
-    /* Form fields (heroui Input/TextField). heroui's base defaults ship
-       `--field-border-width: 0px` and a 21px field radius (--radius * 1.75),
-       which leaves fields borderless and near-invisible on our near-white
-       backgrounds — spec 005 P1 reserves borders for fields and focus rings.
-       The border colors themselves are themed per variant below. */
     --field-border-width: 1px;
     --field-radius: var(--radius-control);
-
-    /* =========================
-       LIGHT
-    ========================= */
 
     @variant light {
       --background: hsl(120 20% 98%);
@@ -80,7 +58,6 @@
       --backdrop: hsl(0 0% 0% / 24%);
       --color-backdrop: var(--backdrop);
 
-      /* MAIN BRAND */
       --accent: hsl(158 72% 30%);
       --color-accent: var(--accent);
       --accent-foreground: hsl(0 0% 100%);
@@ -113,7 +90,6 @@
       --warning-foreground: hsl(30 35% 10%);
       --color-warning-foreground: var(--warning-foreground);
 
-      /* SOFT (pastel) tints — bento tiles / tinted cards (spec 005 P8 tokens-only) */
       --accent-soft: hsl(160 48% 91%);
       --color-accent-soft: var(--accent-soft);
       --success-soft: hsl(150 48% 87%);
@@ -145,7 +121,6 @@
       --separator: hsl(140 10% 90%);
       --color-separator: var(--separator);
 
-      /* Contrast-safe foregrounds for saturated gradient surfaces. */
       --on-gradient: hsl(0 0% 100%);
       --color-on-gradient: var(--on-gradient);
       --on-gradient-muted: hsl(145 9% 42%);
@@ -171,10 +146,6 @@
       --field-shadow:
         inset 0 1px 2px rgba(0,0,0,0.03);
     }
-
-    /* =========================
-       DARK
-    ========================= */
 
     @variant dark {
       --background: hsl(150 12% 5%);
@@ -205,7 +176,6 @@
       --backdrop: hsl(0 0% 0% / 72%);
       --color-backdrop: var(--backdrop);
 
-      /* PREMIUM GREEN */
       --accent: hsl(158 78% 48%);
       --color-accent: var(--accent);
       --accent-foreground: hsl(155 24% 8%);
@@ -238,7 +208,6 @@
       --warning-foreground: hsl(30 35% 10%);
       --color-warning-foreground: var(--warning-foreground);
 
-      /* SOFT (pastel) tints — deep hue-tinted surfaces for dark */
       --accent-soft: hsl(158 24% 13%);
       --color-accent-soft: var(--accent-soft);
       --success-soft: hsl(155 26% 12%);
@@ -270,7 +239,6 @@
       --separator: hsl(150 8% 16%);
       --color-separator: var(--separator);
 
-      /* Contrast-safe foregrounds for saturated gradient surfaces. */
       --on-gradient: hsl(0 0% 100%);
       --color-on-gradient: var(--on-gradient);
       --on-gradient-muted: hsl(0 0% 88%);
@@ -297,12 +265,7 @@
         inset 0 1px 2px rgba(255,255,255,0.02);
     }
 
-    /* =========================
-       GROUPIFY
-    ========================= */
-
     @variant groupify {
-      /* DARK EMERALD + MINT */
       --background: hsl(160 18% 4%);
       --color-background: var(--background);
       --foreground: hsl(150 22% 95%);
@@ -331,7 +294,6 @@
       --backdrop: hsl(0 0% 0% / 76%);
       --color-backdrop: var(--backdrop);
 
-      /* BRAND COLOR */
       --accent: hsl(164 84% 46%);
       --color-accent: var(--accent);
       --accent-foreground: hsl(160 32% 8%);
@@ -364,7 +326,6 @@
       --warning-foreground: hsl(30 35% 10%);
       --color-warning-foreground: var(--warning-foreground);
 
-      /* SOFT (pastel) tints — deep emerald-tinted surfaces for groupify */
       --accent-soft: hsl(158 30% 11%);
       --color-accent-soft: var(--accent-soft);
       --success-soft: hsl(160 34% 10%);
@@ -396,7 +357,6 @@
       --separator: hsl(158 10% 16%);
       --color-separator: var(--separator);
 
-      /* Contrast-safe foregrounds for saturated gradient surfaces. */
       --on-gradient: hsl(0 0% 100%);
       --color-on-gradient: var(--on-gradient);
       --on-gradient-muted: hsl(0 0% 88%);

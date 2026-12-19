@@ -11,7 +11,6 @@ export interface ButtonProps {
   loading?: boolean;
   disabled?: boolean;
   fullWidth?: boolean;
-  /** Leading icon (iconify name, e.g. 'lucide:plus'). */
   icon?: IconifyIconProps['name'];
   className?: string;
   accessibilityLabel?: string;
@@ -19,8 +18,6 @@ export interface ButtonProps {
 }
 
 const CONTAINER = {
-  // min-height + vertical padding so labels can grow with Dynamic Type at
-  // accessibility content sizes instead of clipping (spec 008 FR-A1).
   sm: 'min-h-10 px-4 py-2 rounded-xl',
   md: 'min-h-12 px-5 py-2.5 rounded-xl',
   lg: 'min-h-14 px-6 py-3 rounded-2xl',
@@ -48,11 +45,6 @@ const LABEL_COLORS = {
   ghost: 'text-foreground',
 } as const;
 
-/**
- * The app's button (spec 005, FR-P3): spring press-scale + haptic tick,
- * consistent variants/sizes, loading state. Replaces raw TouchableOpacity
- * CTAs and ad-hoc heroui Button usage.
- */
 export function Button({
   label,
   onPress,
@@ -98,7 +90,6 @@ export function Button({
   );
 }
 
-/** Icon-only round action button (back buttons, card actions). */
 export function IconButton({
   name,
   onPress,
@@ -136,7 +127,6 @@ export function IconButton({
   );
 }
 
-/** Inline chip used for quick actions and filters. */
 export function Chip({
   label,
   onPress,

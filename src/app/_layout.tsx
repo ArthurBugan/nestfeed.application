@@ -87,9 +87,6 @@ function AppContent() {
     handleUrlCallback();
   }, [url]);
 
-  // A real root Stack (instead of <Slot />) keeps navigation history across
-  // route groups: pushing /groups/[id] from the Groups tab now pops back to
-  // the exact tab you left, and hardware/swipe back works everywhere.
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
@@ -104,8 +101,6 @@ function AppContentWithTheme() {
     Uniwind.setTheme(variant);
   }, [variant]);
 
-  // Dynamic Type: the OS setting is always respected; the in-app preference
-  // scales the *base* size, never caps OS scaling below 1.
   const maxFontSizeMultiplier = fontSize === 'large' ? 2 : 1.5;
 
   return (
@@ -136,8 +131,6 @@ function RootLayout() {
 
   useEffect(() => {
     if (fontError) {
-      // Silent font failures render as a blank screen (return null below);
-      // surface the cause in the console so future boot breakage is diagnosable.
       console.warn('[fonts] failed to load:', fontError);
     }
   }, [fontError]);
@@ -161,8 +154,6 @@ function RootLayout() {
   );
 }
 
-// OpenObserve RUM wraps the whole tree to initialize the native SDK and start
-// automatic instrumentation. Skipped entirely when credentials aren't set.
 function OpenObserveRoot() {
   const o2Config = getOpenObserveConfig();
   if (!o2Config) {

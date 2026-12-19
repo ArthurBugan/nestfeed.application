@@ -35,10 +35,6 @@ export interface ConsumedShareLinkResponse {
   channels: import('../../types').Channel[];
 }
 
-/**
- * Web-facing share URL for a link (mirrors the dashboard's
- * `/{origin}/share/{linkType}/{linkCode}`).
- */
 export const buildShareUrl = (linkType: string, linkCode: string) => {
   const origin =
     process.env.EXPO_PUBLIC_GROUPIFY_WEB_URL || 'https://groupify.dev';

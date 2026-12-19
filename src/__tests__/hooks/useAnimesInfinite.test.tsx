@@ -178,10 +178,8 @@ describe('useAnimesInfinite', () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
 
-      // Initial load
       expect(animesApi.list).toHaveBeenCalledWith({ page: 1, limit: 20, search: '' });
 
-      // Fetch next page
       await act(async () => {
         await result.current.loadMore();
       });
