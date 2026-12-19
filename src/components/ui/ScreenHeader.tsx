@@ -9,22 +9,15 @@ import { getThemeColor } from '@/theme/themeColors';
 export interface ScreenHeaderProps {
   title: string;
   subtitle?: string;
-  /** Leading affordance: back arrow (default), close X, or none. */
   leading?: 'back' | 'close' | 'none';
   onBack?: () => void;
-  /** Trailing slot (actions, buttons). */
   right?: ReactNode;
-  /** Render as a large title (default) or compact inline title. */
   size?: 'large' | 'compact';
   className?: string;
 }
 
 const ICONS = { back: 'lucide:arrow-left', close: 'lucide:x' } as const;
 
-/**
- * Unified screen header (spec 005, FR-P2): one back affordance, one
- * typography scale, one hit target. Replaces the ~22 hand-rolled copies.
- */
 export function ScreenHeader({
   title,
   subtitle,
@@ -39,7 +32,7 @@ export function ScreenHeader({
   const icon = leading === 'none' ? null : ICONS[leading];
 
   return (
-    <View className={`flex-row items-center gap-3 pb-2 ${className}`}>
+    <View className={`flex-row items-center gap-3 pb-2 min-h-11 ${className}`}>
       {icon ? (
         <PressableScale
           onPress={() => (onBack ? onBack() : router.back())}
@@ -61,8 +54,6 @@ export function ScreenHeader({
       ) : null}
 
       <View className="flex-1 min-w-0">
-        {/* Spec 008 FR-A1: display titles cap Dynamic Type at 1.4× so large
-            headers still fit on one line; body/subtitle text scales fully. */}
         <Text
           numberOfLines={size === 'large' ? 2 : 1}
           maxFontSizeMultiplier={1.4}
@@ -82,6 +73,28 @@ export function ScreenHeader({
 
       {right}
     </View>
+  );
+}
+
+export interface HeaderActionProps {
+  icon: string;
+  accessibilityLabel: string;
+  onPress: () => void;
+}
+
+export function HeaderAction({ icon, accessibilityLabel, onPress }: HeaderActionProps) {
+  const { isDark } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      className="w-11 h-11 rounded-full bg-accent-soft items-center justify-center"
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessible
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+    >
+      <IconifyIcon name={icon} size={20} color={getThemeColor('accent', isDark)} />
+    </PressableScale>
   );
 }
 

@@ -53,7 +53,6 @@ export default function ResetPasswordScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          {/* Brand Hero */}
           <View className="flex-row items-center gap-2.5 mb-8">
             <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
               <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
@@ -61,7 +60,6 @@ export default function ResetPasswordScreen() {
             <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
           </View>
 
-          {/* Back button */}
           <PressableScale
             onPress={() => router.back()}
             className="w-10 h-10 rounded-full items-center justify-center mb-8 bg-surface"
@@ -73,15 +71,12 @@ export default function ResetPasswordScreen() {
             <IconifyIcon name="lucide:arrow-left" size={20} color={getThemeColor('foreground', isDark)} />
           </PressableScale>
 
-          {/* Header */}
           <View className="mb-8">
             <Text className="text-xl font-bold text-foreground mb-1">Reset Password</Text>
             <Text className="text-base text-muted">Enter your new password</Text>
           </View>
 
-          {/* Form */}
           <View className="mb-8">
-            {/* Password */}
             <Input
               label="New Password"
               placeholder="New Password"
@@ -93,7 +88,6 @@ export default function ResetPasswordScreen() {
               returnKeyType="next"
             />
 
-            {/* Confirm Password */}
             <Input
               label="Confirm Password"
               placeholder="Confirm Password"
@@ -106,7 +100,6 @@ export default function ResetPasswordScreen() {
               onSubmitEditing={handleReset}
             />
 
-            {/* Password match indicator */}
             {confirmPassword && password !== confirmPassword && (
               <View className="flex-row items-center gap-2 bg-danger/10 rounded-lg px-3 py-2">
                 <IconifyIcon name="lucide:alert-circle" size={16} color={getThemeColor('danger', isDark)} />

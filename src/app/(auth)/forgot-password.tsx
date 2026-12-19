@@ -47,7 +47,6 @@ export default function ForgotPasswordScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          {/* Brand Hero */}
           <View className="flex-row items-center gap-2.5 mb-8">
             <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
               <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
@@ -55,7 +54,6 @@ export default function ForgotPasswordScreen() {
             <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
           </View>
 
-          {/* Back button */}
           <PressableScale
             onPress={() => router.back()}
             className="w-10 h-10 rounded-full items-center justify-center mb-8 bg-surface"
@@ -67,13 +65,11 @@ export default function ForgotPasswordScreen() {
             <IconifyIcon name="lucide:arrow-left" size={20} color={getThemeColor('foreground', isDark)} />
           </PressableScale>
 
-          {/* Header */}
           <View className="mb-8">
             <Text className="text-xl font-bold text-foreground mb-1">Reset Password</Text>
             <Text className="text-base text-muted">Enter your email to receive reset instructions</Text>
           </View>
 
-          {/* Form */}
           <View className="mb-8">
             <Input
               label="Email"
@@ -99,7 +95,6 @@ export default function ForgotPasswordScreen() {
             />
           </View>
 
-          {/* Back to login */}
           <View className="items-center pb-8">
             <PressableScale
               onPress={() => router.push('/(auth)/login')}

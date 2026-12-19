@@ -4,7 +4,6 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { ErrorState } from '@/components/states/ErrorState';
 import { LoadingState } from '@/components/states/LoadingState';
 
-// The state presets read `reduceMotion` from the theme context.
 jest.mock('@/theme/ThemeProvider', () => {
   const React = require('react');
   const state = { isDark: false, reduceMotion: false };
@@ -89,7 +88,6 @@ describe('LoadingState (Track D, spec #001)', () => {
     const { UNSAFE_getAllByProps } = render(
       <LoadingState variant="skeleton" rows={2} />
     );
-    // All text placeholders render with the animation-free variant.
     const statics = UNSAFE_getAllByProps({ variant: 'none' });
     expect(statics.length).toBeGreaterThanOrEqual(4);
     statics.forEach((el) => expect(el.props.variant).toBe('none'));

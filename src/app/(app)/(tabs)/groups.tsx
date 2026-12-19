@@ -10,7 +10,7 @@ import { InlineAd } from '@/components/Admob';
 import { EmptyState, ErrorState, LoadingState } from '@/components/states';
 import { getThemeColor } from '@/theme/themeColors';
 import { tap } from '@/theme/haptics';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { HeaderAction, ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SearchField } from '@/components/ui/SearchField';
 import { ListRow } from '@/components/ui/ListRow';
 import { Button } from '@/components/ui/Button';
@@ -25,14 +25,12 @@ interface GroupWithChildren extends Group {
 
 type ListItem = GroupWithChildren | { isAd: true; id: string };
 
-/** Nested-group indent scale — literal classes so the CSS compiler emits them. */
-const INDENT_CLASSES = ['ml-4', 'ml-8', 'ml-12', 'ml-16', 'ml-20'] as const;
+const INDENT_CLASSES = ['ml-5', 'ml-9', 'ml-13', 'ml-17', 'ml-21'] as const;
 
 export default function GroupsListScreen() {
   const router = useRouter();
   const { isDark } = useTheme();
   const insets = useSafeAreaInsets();
-  /** Spec 008 FR-A2: wide windows (iPad) show the tapped group inline. */
   const isWide = useTwoPane();
   const [selectedGroup, setSelectedGroup] = useState<GroupWithChildren | null>(null);
 
@@ -91,7 +89,6 @@ export default function GroupsListScreen() {
       }
     });
 
-    // Flatten: root groups followed by their expanded children
     const flatten = (items: GroupWithChildren[], depth: number = 0): ListItem[] => {
       const result: ListItem[] = [];
       items.forEach((g, index) => {
@@ -117,7 +114,7 @@ export default function GroupsListScreen() {
 
     return (
       <ListRow
-        className={`${INDENT_CLASSES[Math.min(group._depth, INDENT_CLASSES.length - 1)]} mr-4 mb-2`}
+        className={`${INDENT_CLASSES[Math.min(group._depth, INDENT_CLASSES.length - 1)]} mr-5 mb-2`}
         icon={group.icon || 'lucide:folder'}
         title={group.name}
         subtitle={group.description || undefined}
@@ -162,17 +159,16 @@ export default function GroupsListScreen() {
   const renderSkeleton = () => <LoadingState variant="skeleton" rows={5} label="Loading groups" />;
 
   const headerComponent = (
-    <View className="px-4">
+    <View className="px-5">
       <View className="pt-4 pb-2">
         <ScreenHeader
           title="Groups"
           leading="none"
           right={
-            <Button
-              label="+ New"
-              size="md"
+            <HeaderAction
+              icon="lucide:plus"
+              accessibilityLabel="New group"
               onPress={() => router.push('/groups/new')}
-              accessibilityLabel="+ New"
             />
           }
         />
@@ -266,7 +262,6 @@ export default function GroupsListScreen() {
   );
 }
 
-/** Inline right-pane overview for the selected group (spec 008 FR-A2). */
 function GroupOverview({ group, onOpen }: { group: GroupWithChildren; onOpen: () => void }) {
   const { isDark } = useTheme();
 

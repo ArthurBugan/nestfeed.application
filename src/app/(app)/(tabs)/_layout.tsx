@@ -30,8 +30,8 @@ export default function TabLayout() {
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="channels">
         <NativeTabs.Trigger.Icon
-          sf="tv"
-          src={<IconifyIcon name="lucide:tv" />}
+          sf="antenna.radiowaves.left.and.right"
+          src={<IconifyIcon name="lucide:radio-tower" />}
         />
         <NativeTabs.Trigger.Label>Channels</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>

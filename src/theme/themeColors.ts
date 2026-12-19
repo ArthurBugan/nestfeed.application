@@ -1,34 +1,3 @@
-/**
- * Design tokens — the single source of truth for app theming.
- *
- * Every key exists in ALL THREE themes (light, dark, groupify) — enforced by
- * `src/__tests__/theme/theme.test.ts`. Mirrored as CSS variables in
- * `global.css` so uniwind classes like `bg-surface-secondary` /
- * `text-field-placeholder` stay theme-reactive in every theme.
- *
- * Theme variants:
- *   - light     — default daylight palette
- *   - dark      — neutral dark palette
- *   - groupify  — brand identity: dark emerald + mint accent
- *
- * Usage:
- *   getThemeColor('accent', isDark)            // light/dark palettes
- *   getThemeColor('accent', true, 'groupify')  // explicit variant
- *
- * For tokens that must follow the *active* theme in native props
- * (tintColor, RefreshControl, sheet backgrounds…), prefer
- * `useTokenColor(key)` from `src/theme/useTokenColor.ts` — it resolves the
- * CSS variable for whichever theme is active (including groupify).
- *
- * Corner-radius scale (apply consistently; see specs/001 + 005):
- *   - rounded-lg      (8px)  chips, icon squares inside rows
- *   - rounded-xl     (12px)  inputs, selects, list rows, quick actions
- *   - rounded-card   (16px)  cards, tiles, settings groups
- *   - rounded-tile   (26px)  feature tiles, bento modules
- *   - rounded-sheet  (28px)  sheets, floating bars
- *   - rounded-full          avatars, pills
- */
-
 export const THEME_VARIANTS = ['light', 'dark', 'groupify'] as const;
 export type ThemeVariant = (typeof THEME_VARIANTS)[number];
 
@@ -77,12 +46,9 @@ export const themeColors = {
     segment: 'hsl(140 16% 96%)',
     'segment-foreground': 'hsl(145 18% 12%)',
 
-    /* Contrast-safe foregrounds for content placed on saturated gradient
-       surfaces (e.g. dashboard shortcut cards). Solid colors — never alpha. */
     'on-gradient': 'hsl(0 0% 100%)',
     'on-gradient-muted': 'hsl(0 0% 88%)',
 
-    /* Legacy aliases (kept for compatibility; prefer the tokens above). */
     card: 'hsl(0 0% 100%)',
     popover: 'hsl(0 0% 100%)',
     primary: 'hsl(158 72% 30%)',
@@ -208,7 +174,6 @@ export const themeColors = {
 
 export type ThemeColorKey = keyof typeof themeColors.light;
 
-/** Resolve the palette for a theme mode. `system` maps to light/dark. */
 export function themeVariantFor(theme: string, systemDark: boolean): ThemeVariant {
   if (theme === 'groupify') return 'groupify';
   if (theme === 'dark') return 'dark';

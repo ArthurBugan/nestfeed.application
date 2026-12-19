@@ -15,7 +15,7 @@
         "GADDelayAppMeasurementInit": true
       },
       "supportsTablet": true,
-      "buildNumber": "33"
+      "buildNumber": "34"
     },
     "android": {
       "package": "com.groupifyapp",
@@ -39,7 +39,7 @@
           ]
         }
       ],
-      "versionCode": 33
+      "versionCode": 46
     },
     "plugins": [
       "expo-router",
@@ -167,6 +167,6 @@
       }
     },
     "owner": "arthurbugan",
-    "version": "1.21.0"
+    "version": "1.22.0"
   }
 }

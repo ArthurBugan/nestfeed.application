@@ -84,7 +84,7 @@ export default function AnimesListScreen() {
 
     return (
       <ListRow
-        className="mx-4 mb-2"
+        className="mx-5 mb-2"
         leading={
           hasThumbnail ? (
             <Image
@@ -95,25 +95,24 @@ export default function AnimesListScreen() {
         }
         icon={hasThumbnail ? undefined : 'lucide:film'}
         title={item.name}
-        subtitle={item.description || undefined}
-        value={item.groupIcon ? item.groupName || undefined : undefined}
-        chevron
+        subtitle={item.groupName || item.description || undefined}
+        chevron={false}
         onPress={() => router.push(`/animes/change-group/${item.id}`)}
         accessibilityLabel={`Anime: ${item.name}`}
         trailing={
           item.url ? (
             <PressableScale
               onPress={() => openCrunchyroll(item.url!)}
-              className="p-2"
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              className="w-11 h-11 rounded-full bg-default items-center justify-center"
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               accessible
               accessibilityRole="button"
               accessibilityLabel={`Open ${item.name}`}
             >
               <IconifyIcon
                 name="lucide:external-link"
-                size={16}
-                color={getThemeColor('muted', isDark)}
+                size={18}
+                color={getThemeColor('accent', isDark)}
               />
             </PressableScale>
           ) : undefined
@@ -134,7 +133,7 @@ export default function AnimesListScreen() {
   const renderSkeleton = () => <LoadingState variant="skeleton" rows={5} label="Loading animes" />;
 
   const headerComponent = (
-    <View className="px-4">
+    <View className="px-5">
       <View className="pt-4 pb-2">
         <ScreenHeader title="Animes" leading="none" />
       </View>

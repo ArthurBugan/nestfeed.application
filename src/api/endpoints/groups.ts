@@ -1,6 +1,6 @@
 import apiClient from '../client';
 import type { PaginatedResponse, Pagination } from '../../types';
-import type { Group, Channel, Anime, Website } from '../../types';
+import type { Group, Channel, Anime, Website, Video } from '../../types';
 
 export interface CreateGroupRequest {
   name: string;
@@ -55,8 +55,12 @@ export const groupsApi = {
     return apiClient.put<void>('/api/v2/groups/display-order/bulk', { groups });
   },
 
+  videos: async (id: string, params: { page?: number; limit?: number; channelId?: string }) => {
+    return apiClient.get<PaginatedResponse<Video>>(`/api/v3/groups/${id}/videos`, params);
+  },
+
   syncVideos: async (id: string) => {
-    return apiClient.post<{ synced: number }>(`/api/v3/groups/${id}/videos/sync`);
+    return apiClient.post<string>(`/api/v3/groups/${id}/videos/sync`);
   },
 
   getSubgroups: async (groupId: string) => {

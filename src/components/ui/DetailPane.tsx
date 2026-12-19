@@ -2,11 +2,6 @@ import { type ReactNode } from 'react';
 import { View, Text } from 'react-native';
 import { IconifyIcon } from '@/components/IconifyIcon';
 
-/**
- * Right-hand master-detail pane (spec 008 FR-A2): renders the selected
- * row's overview inline instead of pushing a screen. Shows a neutral
- * placeholder when nothing is selected yet.
- */
 export function DetailPane({
   selected,
   placeholder,

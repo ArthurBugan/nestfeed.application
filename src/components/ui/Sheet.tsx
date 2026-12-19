@@ -9,15 +9,10 @@ export interface SheetProps {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
-  /** Sheet height snap points as percentages (default 65%). */
   snapPoints?: string[];
   title?: string;
 }
 
-/**
- * One bottom sheet (spec 005, FR-P8/P3): glass background, themed handle,
- * consistent radius. Wraps `@expo/ui`'s native sheet (gorhom-compatible API).
- */
 export function Sheet({ open, onClose, children, snapPoints = ['65%'], title }: SheetProps) {
   const { isDark } = useTheme();
   const ref = useRef<BottomSheetMethods>(null);

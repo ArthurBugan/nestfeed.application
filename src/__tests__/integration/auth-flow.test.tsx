@@ -80,7 +80,6 @@ describe('Integration Tests - Auth Flow', () => {
         });
       });
 
-      // Verify the entire flow
       expect(authApi.login).toHaveBeenCalledWith({
         email: 'demo@demo.com',
         password: 'teste1234',

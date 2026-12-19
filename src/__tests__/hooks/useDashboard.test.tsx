@@ -91,7 +91,6 @@ describe('useDashboard', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
-    // Data should be considered fresh due to staleTime
     expect(result.current.isFetching).toBe(false);
   });
 });

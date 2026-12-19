@@ -58,7 +58,6 @@ export default function BlogPostScreen() {
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="bg-background" showsVerticalScrollIndicator={false}>
       <SafeAreaView edges={['top']}>
-        {/* Header */}
         <View className="px-5 pt-4 pb-3 border-b border-border">
           <ScreenHeader
             title="Blog Post"
@@ -75,10 +74,8 @@ export default function BlogPostScreen() {
         </View>
 
         <View className="px-5 pt-6 pb-6">
-          {/* Title */}
           <Text className="text-2xl font-bold text-foreground mb-3 leading-tight">{post.title}</Text>
 
-          {/* Date */}
           <View className="flex-row items-center gap-2 mb-6">
             <IconifyIcon name="lucide:calendar" size={14} color={getThemeColor('muted', isDark)} />
             <Text className="text-muted text-sm">
@@ -86,7 +83,6 @@ export default function BlogPostScreen() {
             </Text>
           </View>
 
-          {/* Content */}
           <View className="gap-4">
             {segments.map((segment, index) => {
               if (!segment.trim()) return null;

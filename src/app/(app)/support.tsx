@@ -16,7 +16,6 @@ export default function SupportScreen() {
     <Screen scroll edges={['top', 'bottom']}>
       <ScreenHeader title="Support" className="pt-4" />
 
-      {/* Hero */}
       <View className="items-center mb-8 mt-4">
         <View className="w-20 h-20 rounded-tile items-center justify-center mb-4 bg-accent/10">
           <IconifyIcon name="lucide:life-buoy" size={40} className="text-accent" />
@@ -27,7 +26,6 @@ export default function SupportScreen() {
         </Text>
       </View>
 
-      {/* Contact Options */}
       <ListGroup className="mb-6">
         <ListRow
           icon="lucide:mail"
@@ -39,7 +37,6 @@ export default function SupportScreen() {
         />
       </ListGroup>
 
-      {/* Response Time */}
       <Card variant="filled">
         <View className="flex-row items-center gap-3">
           <IconifyIcon name="lucide:clock" size={20} className="text-accent" />

@@ -41,10 +41,11 @@ export const authApi = {
   },
 
   getCurrentUser: async (): Promise<User> => {
-    const response = await apiClient.get<User>('/api/v3/me');
-    Sentry.setUser({ email: response.email });
-    Sentry.setExtra('user', response.id);
-    return response;
+    const body = await apiClient.get<User | { data: User }>('/api/v3/me');
+    const user = body && 'data' in body ? body.data : (body as User);
+    Sentry.setUser({ email: user?.email });
+    Sentry.setExtra('user', user?.id);
+    return user;
   },
 
   updateProfile: async (data: UpdateProfileRequest): Promise<UpdateProfileResponse> => {

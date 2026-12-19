@@ -5,8 +5,7 @@ import { Avatar } from 'heroui-native';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { useCurrentUser } from '@/hooks';
 
 const menuItems = [
@@ -17,7 +16,6 @@ const menuItems = [
   { label: 'Settings', path: '/settings', icon: 'lucide:settings' },
 ];
 
-/** Up to two uppercase initials for the profile avatar fallback. */
 const initialsFor = (name: string) =>
   name
     .trim()
@@ -30,6 +28,8 @@ export default function MoreScreen() {
   const router = useRouter();
   const logout = useAuthStore((s) => s.logout);
   const { data: user } = useCurrentUser();
+  const displayName = user?.name?.trim() || user?.email || 'Your account';
+  const detail = user?.name?.trim() ? user?.email : 'Add your name';
 
   const handleLogout = async () => {
     Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
@@ -47,27 +47,32 @@ export default function MoreScreen() {
 
   return (
     <Screen scroll edges={['top', 'bottom']}>
-      {/* Header */}
       <View className="pt-4 pb-6">
         <ScreenHeader title="More" leading="none" />
       </View>
 
-      {/* Profile Card */}
-      <Card className="mb-6">
-        <View className="flex-row items-center gap-4">
-          <Avatar size="lg" alt={user?.name || 'Signed in user'}>
-            <Avatar.Fallback>{initialsFor(user?.name || 'User')}</Avatar.Fallback>
-          </Avatar>
-          <View className="flex-1">
-            <Text className="text-base font-semibold text-foreground">
-              {user?.name || 'User'}
+      <PressableScale
+        onPress={() => router.push('/settings/account')}
+        className="mb-6 flex-row items-center gap-4 p-4 bg-surface border border-border rounded-card"
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={`Account: ${displayName}. Opens account settings.`}
+      >
+        <Avatar size="lg" alt={displayName}>
+          <Avatar.Fallback>{initialsFor(user?.name?.trim() || user?.email || 'U')}</Avatar.Fallback>
+        </Avatar>
+        <View className="flex-1 min-w-0">
+          <Text numberOfLines={1} className="text-base font-semibold text-foreground">
+            {displayName}
+          </Text>
+          {detail ? (
+            <Text numberOfLines={1} className="text-sm text-muted">
+              {detail}
             </Text>
-            <Text className="text-sm text-muted">{user?.email}</Text>
-          </View>
+          ) : null}
         </View>
-      </Card>
+      </PressableScale>
 
-      {/* Menu */}
       <ListGroup className="mb-6">
         {menuItems.map((item) => (
           <ListRow
@@ -79,17 +84,15 @@ export default function MoreScreen() {
         ))}
       </ListGroup>
 
-      {/* Sign Out */}
-      <View className="pb-8">
-        <Button
-          label="Sign Out"
-          variant="danger"
+      <ListGroup className="pb-8">
+        <ListRow
           icon="lucide:log-out"
-          fullWidth
+          title="Sign Out"
+          destructive
+          chevron={false}
           onPress={handleLogout}
-          accessibilityLabel="Sign Out"
         />
-      </View>
+      </ListGroup>
     </Screen>
   );
 }

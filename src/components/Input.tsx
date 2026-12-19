@@ -24,7 +24,6 @@ interface InputProps {
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad' | 'url';
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
   autoCorrect?: boolean;
-  /** Platform autofill hint, e.g. 'email' | 'password' | 'new-password' | 'one-time-code'. */
   autoComplete?: TextInputProps['autoComplete'];
   textContentType?: 'none' | 'emailAddress' | 'password' | 'newPassword' | 'username' | 'oneTimeCode';
   multiline?: boolean;
@@ -34,17 +33,11 @@ interface InputProps {
   onSubmitEditing?: () => void;
   returnKeyType?: 'done' | 'next' | 'go' | 'search' | 'send';
   autoFocus?: boolean;
-  /** E2E hooks (Maestro `tapOn: id`). */
   testID?: string;
   rightElement?: React.ReactNode;
-  /** Leading icon inside the field (iconify name). */
   leftElement?: React.ReactNode;
 }
 
-/**
- * The app's text field (spec 005, FR-P4): label, error, password toggle,
- * side slots. Forwards a focus/blur handle to the underlying TextInput.
- */
 export const Input = forwardRef<InputHandle, InputProps>(function Input(
   {
     value,

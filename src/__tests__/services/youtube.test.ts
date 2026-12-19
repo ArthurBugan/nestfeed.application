@@ -54,7 +54,6 @@ describe('youtube parsing (spec 007 FR-1)', () => {
     expect(parseLine('https://example.com/@x').ok).toBe(false);
     expect(parseLine('some random text').ok).toBe(false);
     expect(parseLine('').ok).toBe(false);
-    // short/garbage list param still resolves the video itself (FR-1)
     const smallList = parseLine('https://www.youtube.com/watch?v=xyz&list=PLabc');
     expect(smallList.ok).toBe(true);
     if (smallList.ok) expect('videoId' in smallList && smallList.videoId).toBe('xyz');

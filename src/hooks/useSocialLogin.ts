@@ -74,7 +74,6 @@ export function useAppleLogin() {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      // signed in
       await appleMobileAuth.mutateAsync(credential);
       setIsLoading(false);
       setOAuthLoading(false);
@@ -111,10 +110,8 @@ export function useHandleOAuthCallback() {
 
   const handleCallback = useCallback(async (url: string) => {
     try {
-      // Extract token from URL (e.g., nestfeed://oauth?provider=google&token=xxx)
       let token: string | null = null;
 
-      // Try to parse token from URL query parameters
       if (url.includes('token=')) {
         const urlObj = new URL(url);
         token = urlObj.searchParams.get('token');

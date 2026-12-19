@@ -3,11 +3,8 @@ import { Skeleton, Spinner } from 'heroui-native';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface LoadingStateProps {
-  /** `skeleton` renders list-row placeholders; `spinner` renders a centered spinner. */
   variant?: 'skeleton' | 'spinner';
-  /** Number of skeleton rows (skeleton variant only). */
   rows?: number;
-  /** Announced by screen readers while content loads. */
   label?: string;
   className?: string;
 }

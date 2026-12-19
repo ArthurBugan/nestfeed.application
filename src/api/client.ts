@@ -24,7 +24,6 @@ class ApiClient {
     });
 
     this.client.interceptors.request.use((config) => {
-      // Add auth token if available
       if (this.authToken) {
         config.headers['Authorization'] = `Bearer ${this.authToken}`;
       }
@@ -38,7 +37,6 @@ class ApiClient {
       (response) => response,
       async (error: AxiosError) => {
         if (error.response?.status === 401) {
-          // Clear all auth data
           await this.removeAuthToken();
           await storage.removeToken();
           router.replace('/login');
@@ -62,7 +60,6 @@ class ApiClient {
     const response = await this.client.post<{ data?: T }>(endpoint, data);
     const payload = response.data as { data?: T; success?: boolean; message?: string };
     
-    // Extract auth-token from cookies if present
     const cookies = response.headers['set-cookie'];
     if (cookies) {
       const cookieArray = Array.isArray(cookies) ? cookies : [cookies];
@@ -71,7 +68,6 @@ class ApiClient {
           const tokenMatch = cookie.match(/auth-token=([^;]+)/);
           if (tokenMatch && tokenMatch[1]) {
             this.authToken = tokenMatch[1];
-            // Save to SecureStore for persistence
             try {
               await SecureStore.setItemAsync(TOKEN_KEY, tokenMatch[1]);
               console.log('Token extracted from cookie and saved');

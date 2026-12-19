@@ -1,16 +1,11 @@
-// Shared mocks for all test files
-// Import this in your test files: import '@/__tests__/__mocks__';
-
 import type { ReactNode } from 'react';
 
-// Mock expo-secure-store
 jest.mock('expo-secure-store', () => ({
   getItemAsync: jest.fn(() => Promise.resolve(null)),
   setItemAsync: jest.fn(() => Promise.resolve()),
   deleteItemAsync: jest.fn(() => Promise.resolve()),
 }));
 
-// Mock expo-router
 jest.mock('expo-router', () => ({
   router: {
     replace: jest.fn(),
@@ -28,7 +23,6 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: jest.fn(() => ({})),
 }));
 
-// Mock expo-constants
 jest.mock('expo-constants', () => ({
   default: {
     expoConfig: { scheme: 'nestfeed' },
@@ -36,15 +30,12 @@ jest.mock('expo-constants', () => ({
   },
 }));
 
-// Mock expo-linking
 jest.mock('expo-linking', () => ({
   createURL: jest.fn((path) => `nestfeed://${path}`),
   getInitialURL: jest.fn(() => Promise.resolve(null)),
   subscribe: jest.fn(() => () => {}),
 }));
 
-// Mock @react-native-async-storage/async-storage
-// Self-contained: requiring the actual module throws outside a RN runtime.
 jest.mock('@react-native-async-storage/async-storage', () => {
   const store = new Map<string, string>();
   return {
@@ -67,7 +58,6 @@ jest.mock('@react-native-async-storage/async-storage', () => {
   };
 });
 
-// Mock expo-apple-authentication
 jest.mock('expo-apple-authentication', () => ({
   AppleAuthenticationScope: {
     FULL_NAME: 'full_name',
@@ -88,7 +78,6 @@ jest.mock('expo-apple-authentication', () => ({
   useAppleAuthenticationButtonColorUpdate: jest.fn(),
 }));
 
-// Mock expo-web-browser
 jest.mock('expo-web-browser', () => ({
   openBrowserAsync: jest.fn(() => Promise.resolve({ type: 'dismissed' })),
   dismissBrowser: jest.fn(() => Promise.resolve()),
@@ -96,14 +85,12 @@ jest.mock('expo-web-browser', () => ({
   isAvailableAsync: jest.fn(() => Promise.resolve(true)),
 }));
 
-// Mock expo-crypto
 jest.mock('expo-crypto', () => ({
   randomUUID: jest.fn(() => 'test-uuid-1234'),
   getRandomBytes: jest.fn(() => new Uint8Array([1, 2, 3, 4])),
   digest: jest.fn(() => Promise.resolve('test-digest')),
 }));
 
-// Mock burnt (toast library)
 jest.mock('burnt', () => ({
   toast: {
     success: jest.fn(),
@@ -113,7 +100,6 @@ jest.mock('burnt', () => ({
   },
 }));
 
-// Mock expo-haptics
 jest.mock('expo-haptics', () => ({
   selectionAsync: jest.fn(() => Promise.resolve()),
   impactAsync: jest.fn(() => Promise.resolve()),
@@ -122,7 +108,6 @@ jest.mock('expo-haptics', () => ({
   NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
 }));
 
-// Mock @sentry/react-native
 jest.mock('@sentry/react-native', () => ({
   setUser: jest.fn(),
   setExtra: jest.fn(),
@@ -132,7 +117,6 @@ jest.mock('@sentry/react-native', () => ({
   wrap: jest.fn((fn) => fn),
 }));
 
-// Mock heroui-native
 jest.mock('heroui-native', () => ({
   Input: 'Input',
   Button: 'Button',
@@ -161,11 +145,8 @@ jest.mock('heroui-native', () => ({
   Label: 'Label',
   Description: 'Description',
   FieldError: 'FieldError',
-  // Function stubs (NOT Object.assign on a string — that boxes the primitive
-  // into a String object, which React rejects as an element type).
   Alert: (() => {
     const React = require('react');
-    // Wrap text-bearing parts in a Text host so RNTL's getByText matches.
     const text = (props: { children?: unknown }) =>
       React.createElement('Text', null, props?.children ?? null);
     const view = (props: { children?: unknown }) =>
@@ -180,12 +161,10 @@ jest.mock('heroui-native', () => ({
   })(),
 }));
 
-// Mock heroui-native hooks (used by IconifyIcon)
 jest.mock('heroui-native/hooks', () => ({
   useThemeColor: jest.fn(() => '#000000'),
 }));
 
-// Mock @gorhom/bottom-sheet
 jest.mock('@gorhom/bottom-sheet', () => ({
   BottomSheetModal: 'BottomSheetModal',
   BottomSheetTextInput: 'BottomSheetTextInput',
@@ -196,7 +175,6 @@ jest.mock('@gorhom/bottom-sheet', () => ({
   })),
 }));
 
-// Mock react-native-gesture-handler
 jest.mock('react-native-gesture-handler', () => ({
   GestureDetector: 'GestureDetector',
   Gesture: {
@@ -238,7 +216,6 @@ jest.mock('react-native-gesture-handler', () => ({
   DrawerLayout: 'DrawerLayout',
 }));
 
-// Mock react-native-reanimated
 jest.mock('react-native-reanimated', () => {
   const Reanimated = {
     createAnimatedComponent: jest.fn((c) => c),
@@ -261,7 +238,6 @@ jest.mock('react-native-reanimated', () => {
   return Reanimated;
 });
 
-// Mock react-native-safe-area-context
 jest.mock('react-native-safe-area-context', () => {
   const original = jest.requireActual('react-native-safe-area-context');
   return {
@@ -273,40 +249,33 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-// Mock @shopify/flash-list
 jest.mock('@shopify/flash-list', () => ({
   FlashList: 'FlashList',
 }));
 
-// Mock uniwind
 jest.mock('uniwind', () => ({
   useUnwindNavigator: jest.fn(() => ({ goBack: jest.fn() })),
   UnwindView: 'UnwindView',
   useUnwind: jest.fn(() => ({ unwind: jest.fn() })),
 }));
 
-// Mock expo-splash-screen
 jest.mock('expo-splash-screen', () => ({
   preventAutoHideAsync: jest.fn(() => Promise.resolve()),
   hideAsync: jest.fn(() => Promise.resolve()),
   setOptions: jest.fn(),
 }));
 
-// Mock expo-status-bar
 jest.mock('expo-status-bar', () => ({
   StatusBar: 'StatusBar',
 }));
 
-// Mock expo-build-properties
 jest.mock('expo-build-properties', () => ({}));
 
-// Mock react-native-worklets
 jest.mock('react-native-worklets', () => ({
   SharedValue: jest.fn(),
   useSharedValue: jest.fn((val) => ({ value: val })),
 }));
 
-// Mock react-native-svg
 jest.mock('react-native-svg', () => ({
   Svg: 'Svg',
   Circle: 'Circle',
@@ -327,7 +296,6 @@ jest.mock('react-native-svg', () => ({
   View: 'View',
 }));
 
-// Mock react-native-google-mobile-ads
 jest.mock('react-native-google-mobile-ads', () => ({
   BannerView: 'BannerView',
   InterstitialAd: jest.fn(() => ({
@@ -345,19 +313,15 @@ jest.mock('react-native-google-mobile-ads', () => ({
   setRequestConfiguration: jest.fn(),
 }));
 
-// Mock react-native-portalize
 jest.mock('react-native-portalize', () => ({
   PortalProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
-// Mock react-native-enriched-markdown
 jest.mock('react-native-enriched-markdown', () => ({
   MarkdownView: 'MarkdownView',
 }));
 
-// Mock @huymobile/react-native-iconify
 jest.mock('@huymobile/react-native-iconify', () => ({
   IconifyIcon: 'IconifyIcon',
 }));
 
-// expo-image is no longer used; react-native Image is used instead

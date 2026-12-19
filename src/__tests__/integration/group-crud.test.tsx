@@ -153,21 +153,18 @@ describe('Integration Tests - Group CRUD', () => {
       (groupsApi.update as jest.Mock).mockResolvedValueOnce(mockUpdatedGroup);
       (groupsApi.delete as jest.Mock).mockResolvedValueOnce(undefined);
 
-      // Create
       const createHook = renderHook(() => useCreateGroup(), { wrapper: createWrapper() });
       await act(async () => {
         await createHook.result.current.mutateAsync({ name: 'New Group' });
       });
       expect(createHook.result.current.isSuccess).toBe(true);
 
-      // Update
       const updateHook = renderHook(() => useUpdateGroup(), { wrapper: createWrapper() });
       await act(async () => {
         await updateHook.result.current.mutateAsync({ id: '1', data: { name: 'Updated Group' } });
       });
       expect(updateHook.result.current.isSuccess).toBe(true);
 
-      // Delete
       const deleteHook = renderHook(() => useDeleteGroup(), { wrapper: createWrapper() });
       await act(async () => {
         await deleteHook.result.current.mutateAsync('1');

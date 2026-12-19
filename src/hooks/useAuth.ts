@@ -41,8 +41,6 @@ export const useRegister = () => {
   return useMutation({
     mutationFn: (credentials: RegisterCredentials) => authApi.register(credentials),
     onSuccess: async (data) => {
-      // Token is stored in cookie by the API client
-      // Just reload the token from storage
       const storedToken = await apiClient.loadAuthToken();
       console.log('Register success, reloading token from storage', storedToken);
       if (storedToken) {
