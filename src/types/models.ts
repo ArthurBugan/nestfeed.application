@@ -5,14 +5,9 @@ export interface User {
   username?: string;
   createdAt?: string;
   updatedAt?: string;
-  planName?: string;
   maxChannels?: number;
   maxGroups?: number;
   canCreateSubgroups?: boolean;
-  priceMonthly?: number;
-  priceYearly?: number;
-  subscriptionStartDate?: string;
-  subscriptionEndDate?: string;
   groupCount?: number;
   channelCount?: number;
   canAddChannel?: boolean;
@@ -168,11 +163,4 @@ export interface DashboardTotals {
   animes?: number;
 }
 
-export interface PaymentRequest {
-  priceId: string;
-  interval: 'monthly' | 'yearly';
-}
 
-export interface CheckoutResponse {
-  url: string;
-}

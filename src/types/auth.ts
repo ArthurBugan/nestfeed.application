@@ -52,15 +52,6 @@ export interface DeleteAccountResponse {
   success: boolean;
 }
 
-export interface SubscriptionConfirmRequest {
-  token: string;
-}
-
-export interface SubscriptionConfirmResponse {
-  success: boolean;
-  message: string;
-}
-
 export interface UpdateProfileRequest {
   name?: string;
   email?: string;
