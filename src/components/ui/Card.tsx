@@ -10,7 +10,7 @@ export interface CardProps {
 }
 
 const VARIANTS = {
-  elevated: 'bg-surface',
+  elevated: 'bg-surface border border-border',
   filled: 'bg-surface-secondary',
   outline: 'bg-surface border border-border',
 } as const;
@@ -26,11 +26,11 @@ export function Card({
       className={`rounded-card p-4 ${VARIANTS[variant]} ${className}`}
       style={[
         variant === 'elevated' && {
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 0.06,
-          shadowRadius: 12,
-          elevation: 3,
+          shadowColor: '#201e18',
+          shadowOffset: { width: 0, height: 1 },
+          shadowOpacity: 0.05,
+          shadowRadius: 2,
+          elevation: 1,
         },
         style,
       ]}

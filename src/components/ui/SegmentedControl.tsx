@@ -23,7 +23,7 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   return (
     <View
-      className={`flex-row bg-default rounded-xl p-1 ${className}`}
+      className={`flex-row bg-default rounded-lg p-1 ${className}`}
       accessible
       accessibilityRole="tablist"
     >
@@ -42,7 +42,7 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={option.label}
-            className={`flex-1 flex-row items-center justify-center gap-1.5 min-h-9 py-1 rounded-lg ${
+            className={`flex-1 flex-row items-center justify-center gap-1.5 min-h-9 py-1 rounded-md ${
               selected ? 'bg-surface' : ''
             }`}
             style={
@@ -50,8 +50,8 @@ export function SegmentedControl<T extends string>({
                 ? {
                     shadowColor: '#000',
                     shadowOffset: { width: 0, height: 1 },
-                    shadowOpacity: 0.08,
-                    shadowRadius: 3,
+                    shadowOpacity: 0.06,
+                    shadowRadius: 2,
                     elevation: 1,
                   }
                 : undefined

@@ -6,381 +6,265 @@
 @source './node_modules/heroui-native/lib';
 
 @theme {
-  --radius-control: 12px;
-  --radius-card: 16px;
-  --radius-tile: 26px;
-  --radius-sheet: 28px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-tile: 12px;
+  --radius-sheet: 16px;
 }
 
 @layer theme {
   :root {
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    --font-sans: 'Inter-Regular', system-ui, sans-serif;
-    --font-medium: 'Inter-Medium', system-ui, sans-serif;
-    --font-semibold: 'Inter-SemiBold', system-ui, sans-serif;
-    --font-bold: 'Inter-Bold', system-ui, sans-serif;
+    --font-sans: 'Geist-Regular', system-ui, sans-serif;
+    --font-medium: 'Geist-Medium', system-ui, sans-serif;
+    --font-semibold: 'Geist-SemiBold', system-ui, sans-serif;
+    --font-bold: 'Geist-Bold', system-ui, sans-serif;
+    --font-mono: 'GeistMono-Regular', ui-monospace, monospace;
 
-    --radius-control: 12px;
-    --radius-card: 16px;
-    --radius-tile: 26px;
-    --radius-sheet: 28px;
+    --radius-control: 8px;
+    --radius-card: 12px;
+    --radius-tile: 12px;
+    --radius-sheet: 16px;
 
     --field-border-width: 1px;
     --field-radius: var(--radius-control);
 
     @variant light {
-      --background: hsl(120 20% 98%);
+      --background: hsl(48 16.7% 97.8%);
       --color-background: var(--background);
-      --foreground: hsl(145 18% 12%);
+      --foreground: hsl(48 8.3% 9.1%);
       --color-foreground: var(--foreground);
-
       --surface: hsl(0 0% 100%);
       --color-surface: var(--surface);
-      --surface-foreground: hsl(145 18% 12%);
+      --surface-foreground: hsl(48 8.3% 9.1%);
       --color-surface-foreground: var(--surface-foreground);
-
-      --surface-secondary: hsl(140 18% 95%);
+      --surface-secondary: hsl(48 8.7% 93.8%);
       --color-surface-secondary: var(--surface-secondary);
-      --surface-secondary-foreground: hsl(145 18% 14%);
+      --surface-secondary-foreground: hsl(48 6.6% 11.8%);
       --color-surface-secondary-foreground: var(--surface-secondary-foreground);
-
-      --surface-tertiary: hsl(140 14% 91%);
+      --surface-tertiary: hsl(48 10% 92.8%);
       --color-surface-tertiary: var(--surface-tertiary);
-      --surface-tertiary-foreground: hsl(145 18% 14%);
+      --surface-tertiary-foreground: hsl(48 8.3% 9.1%);
       --color-surface-tertiary-foreground: var(--surface-tertiary-foreground);
-
       --overlay: hsl(0 0% 100%);
       --color-overlay: var(--overlay);
-      --overlay-foreground: hsl(145 18% 14%);
+      --overlay-foreground: hsl(48 8.3% 9.1%);
       --color-overlay-foreground: var(--overlay-foreground);
-
-      --backdrop: hsl(0 0% 0% / 24%);
+      --backdrop: hsl(40 6% 10% / 28%);
       --color-backdrop: var(--backdrop);
-
-      --accent: hsl(158 72% 30%);
+      --accent: hsl(156 100% 23.3%);
       --color-accent: var(--accent);
-      --accent-foreground: hsl(0 0% 100%);
+      --accent-foreground: hsl(141 29.4% 98.5%);
       --color-accent-foreground: var(--accent-foreground);
-
-      --muted: hsl(145 9% 42%);
+      --muted: hsl(48 3.2% 38.2%);
       --color-muted: var(--muted);
-
-      --default: hsl(140 18% 94%);
+      --default: hsl(48 8.7% 93.8%);
       --color-default: var(--default);
-      --default-foreground: hsl(145 24% 18%);
+      --default-foreground: hsl(48 6.6% 11.8%);
       --color-default-foreground: var(--default-foreground);
-
       --field-background: hsl(0 0% 100%);
       --color-field-background: var(--field-background);
-      --field-foreground: var(--foreground);
+      --field-foreground: hsl(48 8.3% 9.1%);
       --color-field-foreground: var(--field-foreground);
-      --field-placeholder: hsl(145 10% 43%);
+      --field-placeholder: hsl(48 3.2% 38.2%);
       --color-field-placeholder: var(--field-placeholder);
-      --field-border: hsl(140 10% 86%);
+      --field-border: hsl(48 2.2% 54.3%);
       --color-field-border: var(--field-border);
-
-      --success: hsl(155 68% 30%);
+      --success: hsl(157 100% 23.9%);
       --color-success: var(--success);
-      --success-foreground: hsl(0 0% 100%);
+      --success-foreground: hsl(141 29.4% 98.5%);
       --color-success-foreground: var(--success-foreground);
-
-      --warning: hsl(38 92% 38%);
+      --warning: hsl(33 100% 31.2%);
       --color-warning: var(--warning);
-      --warning-foreground: hsl(30 35% 10%);
+      --warning-foreground: hsl(0 0% 98.7%);
       --color-warning-foreground: var(--warning-foreground);
-
-      --accent-soft: hsl(160 48% 91%);
-      --color-accent-soft: var(--accent-soft);
-      --success-soft: hsl(150 48% 87%);
-      --color-success-soft: var(--success-soft);
-      --warning-soft: hsl(44 88% 89%);
-      --color-warning-soft: var(--warning-soft);
-      --teal: hsl(176 58% 30%);
-      --color-teal: var(--teal);
-      --teal-foreground: hsl(0 0% 100%);
-      --color-teal-foreground: var(--teal-foreground);
-      --teal-soft: hsl(180 46% 89%);
-      --color-teal-soft: var(--teal-soft);
-      --lime: hsl(96 52% 33%);
-      --color-lime: var(--lime);
-      --lime-foreground: hsl(0 0% 100%);
-      --color-lime-foreground: var(--lime-foreground);
-      --lime-soft: hsl(100 46% 89%);
-      --color-lime-soft: var(--lime-soft);
-      --rose-soft: hsl(6 65% 91%);
-      --color-rose-soft: var(--rose-soft);
-
-      --danger: hsl(0 75% 48%);
+      --danger: hsl(360 70.3% 46.2%);
       --color-danger: var(--danger);
-      --danger-foreground: hsl(0 0% 100%);
+      --danger-foreground: hsl(0 0% 98.7%);
       --color-danger-foreground: var(--danger-foreground);
-
-      --border: hsl(140 12% 88%);
+      --accent-soft: hsl(156 30.4% 90.8%);
+      --color-accent-soft: var(--accent-soft);
+      --success-soft: hsl(157 31.4% 90.9%);
+      --color-success-soft: var(--success-soft);
+      --warning-soft: hsl(33 45.4% 91.7%);
+      --color-warning-soft: var(--warning-soft);
+      --danger-soft: hsl(360 60.5% 93.5%);
+      --color-danger-soft: var(--danger-soft);
+      --border: hsl(48 6.2% 88.5%);
       --color-border: var(--border);
-      --separator: hsl(140 10% 90%);
+      --separator: hsl(48 6.6% 89.2%);
       --color-separator: var(--separator);
-
-      --on-gradient: hsl(0 0% 100%);
-      --color-on-gradient: var(--on-gradient);
-      --on-gradient-muted: hsl(145 9% 42%);
-      --color-on-gradient-muted: var(--on-gradient-muted);
-
-      --focus: hsl(158 72% 34%);
+      --focus: hsl(153 64.2% 36%);
       --color-focus: var(--focus);
-      --link: hsl(160 74% 28%);
+      --link: hsl(156 100% 23.3%);
       --color-link: var(--link);
-
-      --segment: hsl(140 16% 96%);
+      --segment: hsl(48 10.3% 94.7%);
       --color-segment: var(--segment);
-      --segment-foreground: var(--foreground);
+      --segment-foreground: hsl(48 8.3% 9.1%);
       --color-segment-foreground: var(--segment-foreground);
 
-      --surface-shadow:
-        0 1px 2px rgba(0,0,0,0.03),
-        0 4px 12px rgba(0,0,0,0.04);
-
-      --overlay-shadow:
-        0 8px 30px rgba(0,0,0,0.08);
-
-      --field-shadow:
-        inset 0 1px 2px rgba(0,0,0,0.03);
+      --surface-shadow: 0 1px 2px rgba(32,30,24,0.05);
+      --overlay-shadow: 0 12px 24px -6px rgba(32,30,24,0.10), 0 4px 8px -4px rgba(32,30,24,0.06);
+      --field-shadow: 0 1px 0 rgba(32,30,24,0.03);
     }
 
     @variant dark {
-      --background: hsl(150 12% 5%);
+      --background: hsl(48 7.6% 4.6%);
       --color-background: var(--background);
-      --foreground: hsl(140 16% 94%);
+      --foreground: hsl(48 7.9% 93.1%);
       --color-foreground: var(--foreground);
-
-      --surface: hsl(150 10% 8%);
+      --surface: hsl(48 5.1% 7.1%);
       --color-surface: var(--surface);
-      --surface-foreground: hsl(140 16% 94%);
+      --surface-foreground: hsl(48 7.9% 93.1%);
       --color-surface-foreground: var(--surface-foreground);
-
-      --surface-secondary: hsl(150 10% 12%);
+      --surface-secondary: hsl(48 4.5% 11.5%);
       --color-surface-secondary: var(--surface-secondary);
-      --surface-secondary-foreground: hsl(140 16% 92%);
+      --surface-secondary-foreground: hsl(48 5.7% 90.6%);
       --color-surface-secondary-foreground: var(--surface-secondary-foreground);
-
-      --surface-tertiary: hsl(150 10% 16%);
+      --surface-tertiary: hsl(48 4% 12.9%);
       --color-surface-tertiary: var(--surface-tertiary);
-      --surface-tertiary-foreground: hsl(140 16% 92%);
+      --surface-tertiary-foreground: hsl(48 9.8% 94.5%);
       --color-surface-tertiary-foreground: var(--surface-tertiary-foreground);
-
-      --overlay: hsl(150 10% 10%);
+      --overlay: hsl(48 5.9% 8.3%);
       --color-overlay: var(--overlay);
-      --overlay-foreground: hsl(140 16% 94%);
+      --overlay-foreground: hsl(48 7.9% 93.1%);
       --color-overlay-foreground: var(--overlay-foreground);
-
-      --backdrop: hsl(0 0% 0% / 72%);
+      --backdrop: hsl(0 0% 0% / 64%);
       --color-backdrop: var(--backdrop);
-
-      --accent: hsl(158 78% 48%);
+      --accent: hsl(150 50.9% 53.7%);
       --color-accent: var(--accent);
-      --accent-foreground: hsl(155 24% 8%);
+      --accent-foreground: hsl(146 60.5% 5.3%);
       --color-accent-foreground: var(--accent-foreground);
-
-      --muted: hsl(145 8% 64%);
+      --muted: hsl(48 2.4% 59.1%);
       --color-muted: var(--muted);
-
-      --default: hsl(150 10% 14%);
+      --default: hsl(48 4.5% 11.5%);
       --color-default: var(--default);
-      --default-foreground: hsl(140 12% 92%);
+      --default-foreground: hsl(48 5.7% 90.6%);
       --color-default-foreground: var(--default-foreground);
-
-      --field-background: hsl(150 10% 10%);
+      --field-background: hsl(48 5.1% 7.1%);
       --color-field-background: var(--field-background);
-      --field-foreground: var(--foreground);
+      --field-foreground: hsl(48 7.9% 93.1%);
       --color-field-foreground: var(--field-foreground);
-      --field-placeholder: hsl(145 8% 52%);
+      --field-placeholder: hsl(48 2.4% 59.1%);
       --color-field-placeholder: var(--field-placeholder);
-      --field-border: hsl(150 8% 18%);
+      --field-border: hsl(48 2.4% 39.5%);
       --color-field-border: var(--field-border);
-
-      --success: hsl(158 78% 48%);
+      --success: hsl(150 50.9% 53.7%);
       --color-success: var(--success);
-      --success-foreground: hsl(155 24% 8%);
+      --success-foreground: hsl(146 60.5% 5.3%);
       --color-success-foreground: var(--success-foreground);
-
-      --warning: hsl(40 92% 56%);
+      --warning: hsl(37 86.6% 61.6%);
       --color-warning: var(--warning);
-      --warning-foreground: hsl(30 35% 10%);
+      --warning-foreground: hsl(32 91.7% 6.8%);
       --color-warning-foreground: var(--warning-foreground);
-
-      --accent-soft: hsl(158 24% 13%);
-      --color-accent-soft: var(--accent-soft);
-      --success-soft: hsl(155 26% 12%);
-      --color-success-soft: var(--success-soft);
-      --warning-soft: hsl(40 26% 14%);
-      --color-warning-soft: var(--warning-soft);
-      --teal: hsl(176 62% 46%);
-      --color-teal: var(--teal);
-      --teal-foreground: hsl(155 24% 8%);
-      --color-teal-foreground: var(--teal-foreground);
-      --teal-soft: hsl(185 24% 12%);
-      --color-teal-soft: var(--teal-soft);
-      --lime: hsl(98 55% 47%);
-      --color-lime: var(--lime);
-      --lime-foreground: hsl(155 24% 8%);
-      --color-lime-foreground: var(--lime-foreground);
-      --lime-soft: hsl(100 24% 12%);
-      --color-lime-soft: var(--lime-soft);
-      --rose-soft: hsl(6 28% 15%);
-      --color-rose-soft: var(--rose-soft);
-
-      --danger: hsl(0 78% 52%);
+      --danger: hsl(1 80.9% 62.1%);
       --color-danger: var(--danger);
-      --danger-foreground: hsl(0 0% 100%);
+      --danger-foreground: hsl(4 46.1% 7.8%);
       --color-danger-foreground: var(--danger-foreground);
-
-      --border: hsl(150 8% 18%);
+      --accent-soft: hsl(145 25% 14.8%);
+      --color-accent-soft: var(--accent-soft);
+      --success-soft: hsl(145 25% 14.8%);
+      --color-success-soft: var(--success-soft);
+      --warning-soft: hsl(37 35.6% 15.8%);
+      --color-warning-soft: var(--warning-soft);
+      --danger-soft: hsl(4 32.7% 15.9%);
+      --color-danger-soft: var(--danger-soft);
+      --border: hsl(48 3.8% 13.8%);
       --color-border: var(--border);
-      --separator: hsl(150 8% 16%);
+      --separator: hsl(48 4.6% 11%);
       --color-separator: var(--separator);
-
-      --on-gradient: hsl(0 0% 100%);
-      --color-on-gradient: var(--on-gradient);
-      --on-gradient-muted: hsl(0 0% 88%);
-      --color-on-gradient-muted: var(--on-gradient-muted);
-
-      --focus: hsl(158 78% 52%);
+      --focus: hsl(150 50.9% 53.7%);
       --color-focus: var(--focus);
-      --link: hsl(160 88% 62%);
+      --link: hsl(150 50.9% 53.7%);
       --color-link: var(--link);
-
-      --segment: hsl(150 10% 9%);
+      --segment: hsl(48 4.8% 10.6%);
       --color-segment: var(--segment);
-      --segment-foreground: var(--foreground);
+      --segment-foreground: hsl(48 7.9% 93.1%);
       --color-segment-foreground: var(--segment-foreground);
 
-      --surface-shadow:
-        0 2px 4px rgba(0,0,0,0.35),
-        0 8px 24px rgba(0,0,0,0.35);
-
-      --overlay-shadow:
-        0 20px 48px rgba(0,0,0,0.55);
-
-      --field-shadow:
-        inset 0 1px 2px rgba(255,255,255,0.02);
+      --surface-shadow: 0 1px 2px rgba(0,0,0,0.30);
+      --overlay-shadow: 0 12px 24px -6px rgba(0,0,0,0.50), 0 4px 8px -4px rgba(0,0,0,0.35);
+      --field-shadow: 0 1px 0 rgba(0,0,0,0.20);
     }
 
     @variant groupify {
-      --background: hsl(160 18% 4%);
+      --background: hsl(21 22.6% 5.2%);
       --color-background: var(--background);
-      --foreground: hsl(150 22% 95%);
+      --foreground: hsl(31 26.2% 93.1%);
       --color-foreground: var(--foreground);
-
-      --surface: hsl(158 16% 7%);
+      --surface: hsl(21 18.8% 8.2%);
       --color-surface: var(--surface);
-      --surface-foreground: hsl(150 22% 95%);
+      --surface-foreground: hsl(31 26.2% 93.1%);
       --color-surface-foreground: var(--surface-foreground);
-
-      --surface-secondary: hsl(158 14% 11%);
+      --surface-secondary: hsl(21 12.9% 12.7%);
       --color-surface-secondary: var(--surface-secondary);
-      --surface-secondary-foreground: hsl(150 18% 94%);
+      --surface-secondary-foreground: hsl(31 18.9% 90.5%);
       --color-surface-secondary-foreground: var(--surface-secondary-foreground);
-
-      --surface-tertiary: hsl(158 12% 16%);
+      --surface-tertiary: hsl(21 14.1% 14.1%);
       --color-surface-tertiary: var(--surface-tertiary);
-      --surface-tertiary-foreground: hsl(150 18% 92%);
+      --surface-tertiary-foreground: hsl(31 32.4% 94.4%);
       --color-surface-tertiary-foreground: var(--surface-tertiary-foreground);
-
-      --overlay: hsl(158 16% 9%);
+      --overlay: hsl(21 16.5% 9.5%);
       --color-overlay: var(--overlay);
-      --overlay-foreground: hsl(150 22% 95%);
+      --overlay-foreground: hsl(31 26.2% 93.1%);
       --color-overlay-foreground: var(--overlay-foreground);
-
-      --backdrop: hsl(0 0% 0% / 76%);
+      --backdrop: hsl(0 0% 0% / 66%);
       --color-backdrop: var(--backdrop);
-
-      --accent: hsl(164 84% 46%);
+      --accent: hsl(29 87.3% 59.2%);
       --color-accent: var(--accent);
-      --accent-foreground: hsl(160 32% 8%);
+      --accent-foreground: hsl(21 76.4% 8%);
       --color-accent-foreground: var(--accent-foreground);
-
-      --muted: hsl(150 8% 62%);
+      --muted: hsl(31 6.5% 61.6%);
       --color-muted: var(--muted);
-
-      --default: hsl(158 12% 13%);
+      --default: hsl(21 12.9% 12.7%);
       --color-default: var(--default);
-      --default-foreground: hsl(150 16% 92%);
+      --default-foreground: hsl(31 18.9% 90.5%);
       --color-default-foreground: var(--default-foreground);
-
-      --field-background: hsl(158 14% 9%);
+      --field-background: hsl(21 18.8% 8.2%);
       --color-field-background: var(--field-background);
-      --field-foreground: var(--foreground);
+      --field-foreground: hsl(31 26.2% 93.1%);
       --color-field-foreground: var(--field-foreground);
-      --field-placeholder: hsl(150 8% 50%);
+      --field-placeholder: hsl(31 6.5% 61.6%);
       --color-field-placeholder: var(--field-placeholder);
-      --field-border: hsl(158 10% 18%);
+      --field-border: hsl(21 5.9% 40%);
       --color-field-border: var(--field-border);
-
-      --success: hsl(164 84% 46%);
+      --success: hsl(150 50.9% 53.7%);
       --color-success: var(--success);
-      --success-foreground: hsl(160 32% 8%);
+      --success-foreground: hsl(146 60.5% 5.3%);
       --color-success-foreground: var(--success-foreground);
-
-      --warning: hsl(40 92% 56%);
+      --warning: hsl(37 86.6% 61.6%);
       --color-warning: var(--warning);
-      --warning-foreground: hsl(30 35% 10%);
+      --warning-foreground: hsl(32 91.7% 6.8%);
       --color-warning-foreground: var(--warning-foreground);
-
-      --accent-soft: hsl(158 30% 11%);
-      --color-accent-soft: var(--accent-soft);
-      --success-soft: hsl(160 34% 10%);
-      --color-success-soft: var(--success-soft);
-      --warning-soft: hsl(40 26% 13%);
-      --color-warning-soft: var(--warning-soft);
-      --teal: hsl(178 66% 44%);
-      --color-teal: var(--teal);
-      --teal-foreground: hsl(160 32% 8%);
-      --color-teal-foreground: var(--teal-foreground);
-      --teal-soft: hsl(185 28% 11%);
-      --color-teal-soft: var(--teal-soft);
-      --lime: hsl(100 58% 45%);
-      --color-lime: var(--lime);
-      --lime-foreground: hsl(160 32% 8%);
-      --color-lime-foreground: var(--lime-foreground);
-      --lime-soft: hsl(100 26% 11%);
-      --color-lime-soft: var(--lime-soft);
-      --rose-soft: hsl(6 28% 14%);
-      --color-rose-soft: var(--rose-soft);
-
-      --danger: hsl(0 82% 51%);
+      --danger: hsl(1 80.9% 62.1%);
       --color-danger: var(--danger);
-      --danger-foreground: hsl(0 0% 100%);
+      --danger-foreground: hsl(4 46.1% 7.8%);
       --color-danger-foreground: var(--danger-foreground);
-
-      --border: hsl(158 10% 18%);
+      --accent-soft: hsl(28 42.8% 16.3%);
+      --color-accent-soft: var(--accent-soft);
+      --success-soft: hsl(132 18.4% 15.9%);
+      --color-success-soft: var(--success-soft);
+      --warning-soft: hsl(33 39.6% 16.7%);
+      --color-warning-soft: var(--warning-soft);
+      --danger-soft: hsl(5 36.9% 16.8%);
+      --color-danger-soft: var(--danger-soft);
+      --border: hsl(21 12.6% 16%);
       --color-border: var(--border);
-      --separator: hsl(158 10% 16%);
+      --separator: hsl(21 13.3% 12.2%);
       --color-separator: var(--separator);
-
-      --on-gradient: hsl(0 0% 100%);
-      --color-on-gradient: var(--on-gradient);
-      --on-gradient-muted: hsl(0 0% 88%);
-      --color-on-gradient-muted: var(--on-gradient-muted);
-
-      --focus: hsl(164 84% 52%);
+      --focus: hsl(29 87.3% 59.2%);
       --color-focus: var(--focus);
-      --link: hsl(164 90% 58%);
+      --link: hsl(29 87.3% 59.2%);
       --color-link: var(--link);
-
-      --segment: hsl(158 14% 8%);
+      --segment: hsl(21 13.7% 11.8%);
       --color-segment: var(--segment);
-      --segment-foreground: var(--foreground);
+      --segment-foreground: hsl(31 26.2% 93.1%);
       --color-segment-foreground: var(--segment-foreground);
 
-      --surface-shadow:
-        0 2px 4px rgba(0,0,0,0.4),
-        0 10px 30px rgba(0,0,0,0.35);
-
-      --overlay-shadow:
-        0 24px 64px rgba(0,0,0,0.6);
-
-      --field-shadow:
-        inset 0 1px 2px rgba(255,255,255,0.02);
+      --surface-shadow: 0 1px 2px rgba(0,0,0,0.30);
+      --overlay-shadow: 0 12px 24px -6px rgba(0,0,0,0.50), 0 4px 8px -4px rgba(0,0,0,0.35);
+      --field-shadow: 0 1px 0 rgba(0,0,0,0.20);
     }
   }
 }

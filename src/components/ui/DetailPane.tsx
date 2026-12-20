@@ -15,7 +15,7 @@ export function DetailPane({
 }) {
   return (
     <View
-      className={`h-full bg-surface border border-border rounded-3xl overflow-hidden ${className}`}
+      className={`h-full bg-surface border border-border rounded-2xl overflow-hidden ${className}`}
     >
       {selected ? (
         children

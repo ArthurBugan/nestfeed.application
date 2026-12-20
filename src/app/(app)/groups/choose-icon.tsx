@@ -147,7 +147,7 @@ export default function ChooseIconScreen() {
               className="items-center justify-center"
             >
               <View
-                className={`w-12 h-12 rounded-xl items-center justify-center ${selected ? 'bg-accent-soft border-2 border-accent' : ''}`}
+                className={`w-12 h-12 rounded-lg items-center justify-center ${selected ? 'bg-accent-soft border-2 border-accent' : ''}`}
               >
                 <IconifyIcon name={item} size={30} />
               </View>

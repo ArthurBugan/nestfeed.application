@@ -23,10 +23,10 @@ export default function SharedContentScreen() {
       />
 
       <View className="px-5 pt-6 pb-6">
-        <Card className="rounded-xl border border-border/50 mb-5">
+        <Card className="rounded-lg border border-border/50 mb-5">
           <View className="flex-row items-center gap-3 mb-4">
             <View
-              className="w-12 h-12 rounded-xl items-center justify-center"
+              className="w-12 h-12 rounded-lg items-center justify-center"
               style={{ backgroundColor: alpha(getThemeColor('accent', isDark), 0.08) }}
             >
               <IconifyIcon name="lucide:share-2" size={24} color={getThemeColor('accent', isDark)} />

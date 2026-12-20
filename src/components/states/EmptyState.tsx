@@ -30,7 +30,7 @@ export function EmptyState({
       accessibilityRole="text"
       accessibilityLabel={`${title}${description ? `. ${description}` : ''}`}
     >
-      <View className="w-16 h-16 rounded-2xl items-center justify-center mb-4 bg-default">
+      <View className="w-16 h-16 rounded-xl items-center justify-center mb-4 bg-default">
         <IconifyIcon name={icon} size={32} className="text-muted" />
       </View>
       <Text className="text-base font-medium text-foreground text-center">{title}</Text>

@@ -12,7 +12,13 @@
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "GADDelayAppMeasurementInit": true
+        "GADDelayAppMeasurementInit": true,
+        "UIViewControllerBasedStatusBarAppearance": false
+      },
+      "icon": {
+        "light": "./assets/images/ios-icon-default.png",
+        "dark": "./assets/images/ios-icon-dark.png",
+        "tinted": "./assets/images/ios-icon-monochrome.png"
       },
       "supportsTablet": true,
       "buildNumber": "34"
@@ -20,8 +26,10 @@
     "android": {
       "package": "com.groupifyapp",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/android-icon-background.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png",
+        "backgroundColor": "#1f7a52"
       },
       "intentFilters": [
         {
@@ -146,9 +154,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#232323",
+          "backgroundColor": "#fafaf9",
           "image": "./assets/images/splash.png",
-          "imageWidth": 200
+          "imageWidth": 120,
+          "dark": {
+            "backgroundColor": "#0d0c0b",
+            "image": "./assets/images/splash.png"
+          }
         }
       ],
       "expo-tracking-transparency",

@@ -84,11 +84,11 @@ export default function GroupOverviewScreen() {
       />
 
       <View className="flex-row items-start gap-4 mt-5 mb-5">
-        <View className="w-16 h-16 rounded-2xl items-center justify-center bg-accent">
+        <View className="w-16 h-16 rounded-xl items-center justify-center bg-accent">
           <IconifyIcon name={getGroupIcon(group.icon)} size={32} className="text-accent-foreground" />
         </View>
         <View className="flex-1">
-          <Text className="text-2xl font-bold text-foreground">{group.name}</Text>
+          <Text className="text-2xl font-semibold text-foreground">{group.name}</Text>
           {group.category && (
             <View className="mt-2">
               <View className="bg-accent/10 px-3 py-1 rounded-lg self-start">
@@ -150,10 +150,10 @@ export default function GroupOverviewScreen() {
                   channel.thumbnail || channel.imageUrl ? (
                     <Image
                       source={{ uri: channel.thumbnail || channel.imageUrl }}
-                      className="w-11 h-11 rounded-xl"
+                      className="w-11 h-11 rounded-lg"
                     />
                   ) : (
-                    <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+                    <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
                       <IconifyIcon name="lucide:tv" size={20} className="text-foreground" />
                     </View>
                   )

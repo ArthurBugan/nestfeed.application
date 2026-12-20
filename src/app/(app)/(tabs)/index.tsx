@@ -14,37 +14,15 @@ import { ListRow } from '@/components/ui/ListRow';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
-import type { ThemeColorKey } from '@/theme/themeColors';
 import type { Anime } from '@/types';
 import { formatCount, latestAnimes } from './dashboardUtils';
-
-type Tint = 'accent' | 'teal' | 'lime' | 'success' | 'warning' | 'rose';
 
 interface Shortcut {
   label: string;
   icon: string;
   route: string;
   count?: number | null;
-  tint: Tint;
 }
-
-const TINT_SOFT: Record<Tint, ThemeColorKey> = {
-  accent: 'accent-soft',
-  teal: 'teal-soft',
-  lime: 'lime-soft',
-  success: 'success-soft',
-  warning: 'warning-soft',
-  rose: 'rose-soft',
-};
-
-const TINT_ICON: Record<Tint, ThemeColorKey> = {
-  accent: 'accent',
-  teal: 'teal',
-  lime: 'lime',
-  success: 'success',
-  warning: 'warning',
-  rose: 'danger',
-};
 
 export default function DashboardHome() {
   const router = useRouter();
@@ -72,12 +50,12 @@ export default function DashboardHome() {
 
   const shortcuts: Shortcut[] = useMemo(
     () => [
-      { label: 'Groups', icon: 'lucide:folder', route: '/groups', count: dashboard?.groups ?? null, tint: 'accent' },
-      { label: 'Channels', icon: 'lucide:tv', route: '/channels', count: dashboard?.channels ?? null, tint: 'teal' },
-      { label: 'Animes', icon: 'lucide:film', route: '/animes', count: dashboard?.animes ?? dashboard?.animeChannels ?? null, tint: 'lime' },
-      { label: 'Websites', icon: 'lucide:link', route: '/websites', count: dashboard?.websites ?? null, tint: 'success' },
-      { label: 'Group Shelf', icon: 'lucide:layers', route: '/groupshelf', tint: 'warning' },
-      { label: 'Share Links', icon: 'lucide:share-2', route: '/share-links', tint: 'rose' },
+      { label: 'Groups', icon: 'lucide:folder', route: '/groups', count: dashboard?.groups ?? null },
+      { label: 'Channels', icon: 'lucide:tv', route: '/channels', count: dashboard?.channels ?? null },
+      { label: 'Animes', icon: 'lucide:film', route: '/animes', count: dashboard?.animes ?? dashboard?.animeChannels ?? null },
+      { label: 'Websites', icon: 'lucide:link', route: '/websites', count: dashboard?.websites ?? null },
+      { label: 'Group Shelf', icon: 'lucide:layers', route: '/groupshelf' },
+      { label: 'Share Links', icon: 'lucide:share-2', route: '/share-links' },
     ],
     [dashboard]
   );
@@ -102,7 +80,7 @@ export default function DashboardHome() {
             hasThumbnail ? (
               <Image
                 source={{ uri: item.thumbnail || item.imageUrl }}
-                style={{ width: 44, height: 44, borderRadius: 12 }}
+                style={{ width: 44, height: 44, borderRadius: 8 }}
               />
             ) : undefined
           }
@@ -146,8 +124,8 @@ export default function DashboardHome() {
             {shortcuts.map((s) => (
               <PressableScale
                 key={s.label}
-                className="w-[48%] rounded-2xl p-4 bg-surface border border-border"
-                style={shadows.md}
+                className="w-[48%] rounded-card p-4 bg-surface border border-border"
+                style={shadows.sm}
                 onPress={() => router.push(s.route)}
                 accessible
                 accessibilityRole="button"
@@ -157,25 +135,21 @@ export default function DashboardHome() {
                     : `Opens ${s.label}.`
                 }
               >
-                <View
-                  className="w-11 h-11 rounded-xl items-center justify-center"
-                  style={{ backgroundColor: getThemeColor(TINT_SOFT[s.tint], isDark) }}
-                >
-                  <IconifyIcon
-                    name={s.icon}
-                    size={20}
-                    color={getThemeColor(TINT_ICON[s.tint], isDark)}
-                  />
+                <View className="w-9 h-9 rounded-control items-center justify-center bg-default">
+                  <IconifyIcon name={s.icon} size={18} color={getThemeColor('muted', isDark)} />
                 </View>
                 {s.count !== undefined ? (
                   <>
-                    <Text className="text-2xl font-bold text-foreground mt-3">
+                    <Text
+                      className="text-2xl font-semibold text-foreground mt-3"
+                      style={{ fontVariant: ['tabular-nums'] }}
+                    >
                       {formatCount(s.count)}
                     </Text>
                     <Text className="text-sm text-muted mt-0.5">{s.label}</Text>
                   </>
                 ) : (
-                  <Text className="text-base font-semibold text-foreground mt-3">{s.label}</Text>
+                  <Text className="text-sm font-semibold text-foreground mt-3">{s.label}</Text>
                 )}
               </PressableScale>
             ))}
@@ -183,7 +157,7 @@ export default function DashboardHome() {
         </View>
 
         <View className="mt-6">
-          <Text className="text-sm font-semibold text-muted uppercase tracking-wider mb-3">
+          <Text className="text-xs font-medium text-muted uppercase tracking-widest mb-3">
             Quick Actions
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -201,7 +175,7 @@ export default function DashboardHome() {
         {recentAnimes.length > 0 && (
           <View className="mt-6">
             <View className="flex-row items-center justify-between mb-3">
-              <Text className="text-sm font-semibold text-muted uppercase tracking-wider">
+              <Text className="text-xs font-medium text-muted uppercase tracking-widest">
                 Recently Added
               </Text>
               <PressableScale

@@ -138,10 +138,10 @@ export default function SettingsScreen() {
 
       <Sheet open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Delete Account?">
         <View className="items-center mb-4">
-          <View className="w-14 h-14 bg-danger/10 rounded-2xl items-center justify-center mb-3">
+          <View className="w-14 h-14 bg-danger/10 rounded-xl items-center justify-center mb-3">
             <IconifyIcon name="lucide:alert-triangle" size={28} className="text-danger" />
           </View>
-          <Text className="text-lg font-bold text-foreground text-center">Delete Account?</Text>
+          <Text className="text-lg font-semibold text-foreground text-center">Delete Account?</Text>
           <Text className="text-sm text-muted text-center mt-1">This cannot be undone.</Text>
         </View>
 

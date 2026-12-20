@@ -125,7 +125,7 @@ export default function ShareLinksScreen() {
             {data?.map((link: ShareLink) => (
               <Card key={link.id}>
                 <View className="flex-row items-center gap-3">
-                  <View className="w-10 h-10 rounded-xl items-center justify-center bg-default">
+                  <View className="w-10 h-10 rounded-lg items-center justify-center bg-default">
                     <IconifyIcon name="lucide:link" size={20} className="text-foreground" />
                   </View>
                   <View className="flex-1 min-w-0">

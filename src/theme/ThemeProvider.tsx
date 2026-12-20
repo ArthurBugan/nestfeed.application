@@ -3,6 +3,7 @@ import { Appearance } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAppStore } from '../stores';
 import { setHapticsEnabled } from './haptics';
+import { setActiveThemeVariant } from './themeColors';
 
 const THEME_KEY = 'theme_mode';
 
@@ -60,6 +61,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const isDark = theme === 'system' ? resolvedSystemScheme === 'dark' : theme !== 'light';
   const variant: 'light' | 'dark' | 'groupify' =
     theme === 'system' ? (isDark ? 'dark' : 'light') : theme;
+  setActiveThemeVariant(variant);
 
   useEffect(() => {
     Appearance.setColorScheme(theme === 'system' ? 'unspecified' : isDark ? 'dark' : 'light');

@@ -129,7 +129,7 @@ export function Select({
       )}
       <TouchableOpacity
         onPress={open}
-        className={`bg-field-background border rounded-xl px-4 py-3 flex-row items-center gap-3 ${
+        className={`bg-field-background border rounded-lg px-4 py-3 flex-row items-center gap-3 ${
           error ? 'border-danger' : 'border-field-border'
         }`}
         activeOpacity={0.7}
@@ -165,7 +165,7 @@ export function Select({
         >
           <View style={{ flex: 1 }}>
             <View className="flex-row items-center justify-between mb-3 px-1">
-              <Text className="text-lg font-bold text-foreground">
+              <Text className="text-lg font-semibold text-foreground">
                 {label || 'Select'}
               </Text>
               <TouchableOpacity

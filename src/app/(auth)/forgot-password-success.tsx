@@ -19,7 +19,7 @@ export default function ForgotPasswordSuccessScreen() {
           <IconifyIcon name="lucide:mail-check" size={40} color={getThemeColor('accent', isDark)} />
         </View>
 
-        <Text className="text-2xl font-bold text-foreground mb-4 text-center">
+        <Text className="text-2xl font-semibold text-foreground mb-4 text-center">
           Check Your Email
         </Text>
 
