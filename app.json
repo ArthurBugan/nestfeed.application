@@ -21,7 +21,7 @@
         "tinted": "./assets/images/ios-icon-monochrome.png"
       },
       "supportsTablet": true,
-      "buildNumber": "34"
+      "buildNumber": "71"
     },
     "android": {
       "package": "com.groupifyapp",
@@ -47,7 +47,7 @@
           ]
         }
       ],
-      "versionCode": 46
+      "versionCode": 71
     },
     "plugins": [
       "expo-router",
