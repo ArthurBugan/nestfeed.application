@@ -12,7 +12,8 @@
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "GADDelayAppMeasurementInit": true
+        "GADDelayAppMeasurementInit": true,
+        "UIViewControllerBasedStatusBarAppearance": false
       },
       "icon": {
         "light": "./assets/images/ios-icon-default.png",
