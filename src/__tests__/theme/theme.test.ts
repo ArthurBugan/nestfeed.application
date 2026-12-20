@@ -1,5 +1,10 @@
-import { colors, statusColors, categoryColors, shadows, borderRadius } from '../../theme/colors';
-import { themeColors, getThemeColor, ThemeColorKey } from '../../theme/themeColors';
+import { colors, statusColors, shadows, borderRadius } from '../../theme/colors';
+import {
+  themeColors,
+  getThemeColor,
+  setActiveThemeVariant,
+  ThemeColorKey,
+} from '../../theme/themeColors';
 
 describe('Theme', () => {
   describe('colors', () => {
@@ -23,32 +28,16 @@ describe('Theme', () => {
       });
     });
 
-    it('should have gradient colors', () => {
-      expect(colors.gradient).toBeDefined();
-      expect(colors.gradient.start).toBeDefined();
-      expect(colors.gradient.end).toBeDefined();
+    it('has no decorative gradient palette', () => {
+      expect(colors).not.toHaveProperty('gradient');
     });
   });
 
   describe('statusColors', () => {
-    it('should have all status colors', () => {
-      expect(statusColors.success).toBe('#22c55e');
-      expect(statusColors.warning).toBe('#f59e0b');
-      expect(statusColors.error).toBe('#dc2626');
-      expect(statusColors.info).toBe('#3b82f6');
-    });
-  });
-
-  describe('categoryColors', () => {
-    it('should have all category colors', () => {
-      expect(categoryColors.entertainment).toBe('#ef4444');
-      expect(categoryColors.gaming).toBe('#8b5cf6');
-      expect(categoryColors.education).toBe('#3b82f6');
-      expect(categoryColors.tech).toBe('#10b981');
-      expect(categoryColors.music).toBe('#f59e0b');
-      expect(categoryColors.news).toBe('#6366f1');
-      expect(categoryColors.sports).toBe('#14b8a6');
-      expect(categoryColors.lifestyle).toBe('#ec4899');
+    it('maps status colours onto the NestFeed palette', () => {
+      expect(statusColors.success).toBe('#008853');
+      expect(statusColors.warning).toBe('#d98b09');
+      expect(statusColors.error).toBe('#d02c2a');
     });
   });
 
@@ -70,11 +59,11 @@ describe('Theme', () => {
 
   describe('borderRadius', () => {
     it('should have all border radius sizes', () => {
-      expect(borderRadius.sm).toBe(6);
-      expect(borderRadius.default).toBe(10);
-      expect(borderRadius.md).toBe(12);
-      expect(borderRadius.lg).toBe(16);
-      expect(borderRadius.xl).toBe(20);
+      expect(borderRadius.sm).toBe(4);
+      expect(borderRadius.default).toBe(6);
+      expect(borderRadius.md).toBe(8);
+      expect(borderRadius.lg).toBe(12);
+      expect(borderRadius.xl).toBe(16);
       expect(borderRadius.full).toBe(9999);
     });
   });
@@ -121,6 +110,22 @@ describe('Theme', () => {
       expect(getThemeColor('accent', true, 'groupify')).toBe(themeColors.groupify.accent);
       expect(getThemeColor('accent', false)).toBe(themeColors.light.accent);
       expect(getThemeColor('accent', true)).toBe(themeColors.dark.accent);
+    });
+
+    it('follows the active dark variant when none is passed', () => {
+      setActiveThemeVariant('groupify');
+      expect(getThemeColor('accent', true)).toBe(themeColors.groupify.accent);
+      expect(getThemeColor('accent', false)).toBe(themeColors.light.accent);
+      setActiveThemeVariant('light');
+      expect(getThemeColor('accent', true)).toBe(themeColors.groupify.accent);
+      setActiveThemeVariant('dark');
+      expect(getThemeColor('accent', true)).toBe(themeColors.dark.accent);
+    });
+
+    it('uses the site accent: green in light/dark, amber in Ember', () => {
+      expect(themeColors.light.accent).toMatch(/^hsl\(15\d /);
+      expect(themeColors.dark.accent).toMatch(/^hsl\(15\d /);
+      expect(themeColors.groupify.accent).toMatch(/^hsl\(29 /);
     });
   });
 });

@@ -70,7 +70,7 @@ export function GroupForm({ values, errors, onChange, parent, onPickIcon, onPick
       <ListRow
         className="mt-2"
         leading={
-          <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+          <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
             <IconifyIcon name={values.icon} size={24} />
           </View>
         }
@@ -83,7 +83,7 @@ export function GroupForm({ values, errors, onChange, parent, onPickIcon, onPick
       <SectionLabel>Organization</SectionLabel>
       <ListRow
         leading={
-          <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+          <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
             <IconifyIcon name={parent?.icon || 'lucide:folder-tree'} size={parent?.icon ? 24 : 20} />
           </View>
         }

@@ -32,7 +32,7 @@ function VideoCard({ video, channel, onPress, onLongPress }: { video: Video; cha
       accessibilityHint="Opens the video"
       className="mb-6 active:opacity-80"
     >
-      <View className="rounded-2xl overflow-hidden bg-default" style={{ aspectRatio: 16 / 9 }}>
+      <View className="rounded-xl overflow-hidden bg-default" style={{ aspectRatio: 16 / 9 }}>
         {video.thumbnail ? (
           <Image source={{ uri: video.thumbnail }} className="w-full h-full" resizeMode="cover" />
         ) : (

@@ -6,7 +6,7 @@
       "name": "nestfeed",
       "dependencies": {
         "@babel/preset-react": "^8.0.1",
-        "@expo-google-fonts/inter": "^0.4.2",
+        "@expo-google-fonts/geist": "^0.4.2",
         "@expo/ui": "~59.0.4",
         "@gorhom/bottom-sheet": "^5.2.14",
         "@hookform/resolvers": "^7.0.0",
@@ -263,7 +263,7 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.1", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w=="],
 
-    "@expo-google-fonts/inter": ["@expo-google-fonts/inter@0.4.2", "", {}, "sha512-syfiImMaDmq7cFi0of+waE2M4uSCyd16zgyWxdPOY7fN2VBmSLKEzkfbZgeOjJq61kSqPBNNtXjggiQiSD6gMQ=="],
+    "@expo-google-fonts/geist": ["@expo-google-fonts/geist@0.4.2", "", {}, "sha512-cTsqJRQrvK5EniTVwH7UDK18RFf9Bc6yxciAuM936aViQ+eR6j3mLEI2rQkJXz5JP9kwtn8tHJviDyZ0ulH6oA=="],
 
     "@expo/cli": ["@expo/cli@59.0.5", "", { "dependencies": { "2g": "^1.0.1", "@expo/code-signing-certificates": "0.1.0-canary.2", "@expo/config": "~59.0.3", "@expo/config-plugins": "~59.0.3", "@expo/devcert": "^1.2.2", "@expo/env": "~2.7.0", "@expo/image-utils": "^0.13.1", "@expo/inline-modules": "^0.3.3", "@expo/json-file": "^11.3.0", "@expo/log-box": "^59.0.3", "@expo/log-box-utils": "^59.0.0", "@expo/metro": "~58.1.1", "@expo/metro-config": "59.0.5", "@expo/metro-file-map": "^59.0.0", "@expo/osascript": "^2.9.0", "@expo/package-manager": "^1.15.0", "@expo/platforms": "^59.0.0", "@expo/plist": "^0.11.1", "@expo/prebuild-config": "^59.0.3", "@expo/require-utils": "^59.0.0", "@expo/router-server": "^59.0.4", "@expo/schema-utils": "^59.0.0", "@expo/spawn-async": "^1.8.0", "@expo/ws-tunnel": "^2.1.2", "@expo/xcpretty": "^4.4.6", "@react-native/asset-utils": "0.89.1", "@react-native/dev-middleware": "0.89.1", "@react-native/js-polyfills": "0.89.1", "accepts": "^1.3.8", "agent-cli-detector": "^0.1.8", "arg": "^5.0.2", "bplist-creator": "0.1.0", "bplist-parser": "^0.3.1", "chalk": "^4.0.0", "ci-info": "^3.3.0", "compression": "^1.8.2", "connect": "^3.7.0", "dnssd-advertise": "^1.1.6", "expo-server": "^59.0.1", "fetch-nodeshim": "^0.4.10", "lan-network": "^0.2.1", "multitars": "^1.0.2", "npm-package-arg": "^11.0.0", "ora": "^3.4.0", "picomatch": "^4.0.4", "pretty-format": "^29.7.0", "progress": "^2.0.3", "prompts": "^2.3.2", "resolve-from": "^5.0.0", "sandbox-cli-detector": "^0.2.0", "semver": "^7.7.4", "send": "^0.19.0", "slugify": "^1.3.4", "stacktrace-parser": "^0.1.10", "structured-headers": "^0.4.1", "terminal-link": "^2.1.1", "tinyglobby": "^0.2.15", "toqr": "^0.1.1", "wrap-ansi": "^7.0.0", "ws": "^8.23.1" }, "peerDependencies": { "expo": "*", "expo-mcp": "*", "expo-router": "*", "react-native": "*" }, "optionalPeers": ["expo-mcp", "expo-router", "react-native"], "bin": { "expo-internal": "bin/cli.js" } }, "sha512-mAIsqUD6a8RuWxDyU2b3RwfzDgzMy8wadlp7O/E4H9mgo4BpsvL0AaRA81pL/+eusf2M6UnsARdIktEF/Hc3lw=="],
 

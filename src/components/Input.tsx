@@ -106,7 +106,7 @@ export const Input = forwardRef<InputHandle, InputProps>(function Input(
           autoFocus={autoFocus}
           accessibilityLabel={label ?? placeholder}
           testID={testID}
-          className={`w-full rounded-xl text-foreground ${
+          className={`w-full rounded-lg text-foreground ${
             secureTextEntry ? 'pr-12' : ''
           } ${leftElement ? 'pl-12' : ''} ${multiline ? 'min-h-[80px]' : ''} ${className}`}
           style={{ fontSize: multiline ? 15 : 16 }}

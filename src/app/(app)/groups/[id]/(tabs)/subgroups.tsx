@@ -49,7 +49,7 @@ export default function GroupSubgroupsScreen() {
 
         {childGroups.length === 0 ? (
           <View className="py-12 items-center">
-            <View className="w-16 h-16 rounded-2xl items-center justify-center mb-4 bg-default">
+            <View className="w-16 h-16 rounded-xl items-center justify-center mb-4 bg-default">
               <IconifyIcon name="lucide:folder-open" size={32} className="text-muted" />
             </View>
             <Text className="text-muted text-center font-medium">No subgroups yet</Text>

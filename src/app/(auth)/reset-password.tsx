@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { getThemeColor } from '@/theme/themeColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Logo } from '@/components/ui/Logo';
 
 export default function ResetPasswordScreen() {
   const router = useRouter();
@@ -53,11 +54,8 @@ export default function ResetPasswordScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          <View className="flex-row items-center gap-2.5 mb-8">
-            <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
-              <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
-            </View>
-            <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
+          <View className="mb-8">
+            <Logo />
           </View>
 
           <PressableScale
@@ -72,7 +70,7 @@ export default function ResetPasswordScreen() {
           </PressableScale>
 
           <View className="mb-8">
-            <Text className="text-xl font-bold text-foreground mb-1">Reset Password</Text>
+            <Text className="text-xl font-semibold text-foreground mb-1">Reset Password</Text>
             <Text className="text-base text-muted">Enter your new password</Text>
           </View>
 

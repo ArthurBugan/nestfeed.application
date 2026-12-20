@@ -33,7 +33,7 @@ export function Sheet({ open, onClose, children, snapPoints = ['65%'], title }: 
     >
       <View className="px-5 pt-1 pb-8">
         {title ? (
-          <Text accessibilityRole="header" className="text-xl font-bold text-foreground mb-3">
+          <Text accessibilityRole="header" className="text-xl font-semibold text-foreground mb-3">
             {title}
           </Text>
         ) : null}

@@ -52,7 +52,7 @@ export default function ChangeChannelGroupScreen() {
           {channel?.data?.thumbnail || channel?.data?.imageUrl ? (
             <Image source={{ uri: channel?.data?.thumbnail || channel?.data?.imageUrl }} style={{ width: 64, height: 64, borderRadius: 12 }} />
           ) : (
-            <View className="w-16 h-16 rounded-xl bg-default items-center justify-center">
+            <View className="w-16 h-16 rounded-lg bg-default items-center justify-center">
               <IconifyIcon name="lucide:tv" size={24} />
             </View>
           )}

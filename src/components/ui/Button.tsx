@@ -18,9 +18,9 @@ export interface ButtonProps {
 }
 
 const CONTAINER = {
-  sm: 'min-h-10 px-4 py-2 rounded-xl',
-  md: 'min-h-12 px-5 py-2.5 rounded-xl',
-  lg: 'min-h-14 px-6 py-3 rounded-2xl',
+  sm: 'min-h-10 px-4 py-2 rounded-lg',
+  md: 'min-h-12 px-5 py-2.5 rounded-lg',
+  lg: 'min-h-14 px-6 py-3 rounded-lg',
 } as const;
 
 const LABEL = {
@@ -147,7 +147,7 @@ export function Chip({
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
-      className={`flex-row items-center justify-center gap-1.5 px-3.5 min-h-11 py-2 rounded-full border ${
+      className={`flex-row items-center justify-center gap-1.5 px-3.5 min-h-11 py-2 rounded-lg border ${
         selected ? 'bg-accent border-accent' : 'bg-surface border-field-border'
       } ${className}`}
     >

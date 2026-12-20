@@ -45,7 +45,7 @@ export default function BlogPostScreen() {
   if (!post) {
     return (
       <View className="flex-1 bg-background p-5 items-center justify-center">
-        <View className="w-16 h-16 rounded-2xl items-center justify-center mb-4 bg-default">
+        <View className="w-16 h-16 rounded-xl items-center justify-center mb-4 bg-default">
           <IconifyIcon name="lucide:file-x" size={32} className="text-muted" />
         </View>
         <Text className="text-muted text-center font-medium">Post not found</Text>
@@ -74,7 +74,7 @@ export default function BlogPostScreen() {
         </View>
 
         <View className="px-5 pt-6 pb-6">
-          <Text className="text-2xl font-bold text-foreground mb-3 leading-tight">{post.title}</Text>
+          <Text className="text-2xl font-semibold text-foreground mb-3 leading-tight">{post.title}</Text>
 
           <View className="flex-row items-center gap-2 mb-6">
             <IconifyIcon name="lucide:calendar" size={14} color={getThemeColor('muted', isDark)} />

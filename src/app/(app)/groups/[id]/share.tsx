@@ -38,12 +38,12 @@ export default function ShareGroupScreen() {
         {group && (
           <View className="items-center mb-8">
             <View
-              className="w-20 h-20 rounded-2xl items-center justify-center mb-4"
+              className="w-20 h-20 rounded-xl items-center justify-center mb-4"
               style={{ backgroundColor: alpha(getThemeColor('accent', isDark), 0.08) }}
             >
               <IconifyIcon name="lucide:share-2" size={40} className="text-accent" />
             </View>
-            <Text className="text-xl font-bold text-foreground mb-1">{group.name}</Text>
+            <Text className="text-xl font-semibold text-foreground mb-1">{group.name}</Text>
             {group.description && (
               <Text className="text-muted text-center max-w-xs">{group.description}</Text>
             )}

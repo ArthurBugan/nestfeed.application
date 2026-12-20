@@ -36,12 +36,12 @@ export function ScreenHeader({
       {icon ? (
         <PressableScale
           onPress={() => (onBack ? onBack() : router.back())}
-          className="w-11 h-11 rounded-full items-center justify-center bg-surface"
+          className="w-11 h-11 rounded-full items-center justify-center bg-surface border border-border"
           style={{
             shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: isDark ? 0.3 : 0.06,
-            shadowRadius: 6,
+            shadowOffset: { width: 0, height: 1 },
+            shadowOpacity: isDark ? 0.3 : 0.05,
+            shadowRadius: 2,
             elevation: 2,
           }}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -58,7 +58,7 @@ export function ScreenHeader({
           numberOfLines={size === 'large' ? 2 : 1}
           maxFontSizeMultiplier={1.4}
           accessibilityRole="header"
-          className={`font-bold text-foreground ${
+          className={`font-semibold text-foreground ${
             size === 'large' ? 'text-2xl' : 'text-lg'
           }`}
         >

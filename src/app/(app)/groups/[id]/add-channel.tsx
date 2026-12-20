@@ -31,7 +31,7 @@ type TabKey = (typeof TABS)[number]['key'];
 function CheckIcon({ selected }: { selected: boolean }) {
   return (
     <View className={`w-5 h-5 rounded-md border-2 items-center justify-center ${selected ? 'bg-accent border-accent' : 'border-muted'}`}>
-      {selected && <Text className="text-accent-foreground text-xs font-bold">✓</Text>}
+      {selected && <Text className="text-accent-foreground text-xs font-semibold">✓</Text>}
     </View>
   );
 }
@@ -262,7 +262,7 @@ export default function AddChannelToGroupScreen() {
     return (
       <PressableScale
         onPress={toggle}
-        className="flex-row items-center px-3 py-3 mb-2 bg-surface rounded-xl shadow-sm"
+        className="flex-row items-center px-3 py-3 mb-2 bg-surface rounded-lg shadow-sm"
         accessible
         accessibilityRole="button"
         accessibilityState={{ selected: isSelected }}
@@ -330,7 +330,7 @@ export default function AddChannelToGroupScreen() {
                 <View key={`${tab.key}-count`} className="flex-1 items-end justify-center pr-1">
                   {count > 0 && (
                     <View className="min-w-[16px] h-4 px-1 bg-accent/20 rounded-full items-center justify-center">
-                      <Text className="text-[10px] text-accent font-bold">{count}</Text>
+                      <Text className="text-[10px] text-accent font-semibold">{count}</Text>
                     </View>
                   )}
                 </View>

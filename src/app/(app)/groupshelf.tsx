@@ -64,7 +64,7 @@ export default function GroupShelfScreen() {
         {item.thumbnail || item.imageUrl ? (
           <Image source={{ uri: item.thumbnail || item.imageUrl }} style={{ width: 44, height: 44, borderRadius: 12 }} />
         ) : (
-          <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+          <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
             <IconifyIcon name="lucide:tv" size={20} color={getThemeColor('foreground', isDark)} />
           </View>
         )}
@@ -129,7 +129,7 @@ export default function GroupShelfScreen() {
               >
                 <Card className="p-4">
                   <View className="flex-row items-center gap-3">
-                    <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+                    <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
                       <IconifyIcon name={shelf.icon || 'lucide:folder'} size={20} color={getThemeColor('foreground', isDark)} />
                     </View>
                     <View className="flex-1 min-w-0">
@@ -185,11 +185,11 @@ export default function GroupShelfScreen() {
             <View className="pb-4">
               <View className="flex-row items-center justify-between mb-4">
                 <View className="flex-row items-center gap-3">
-                  <View className="w-11 h-11 rounded-xl items-center justify-center bg-default">
+                  <View className="w-11 h-11 rounded-lg items-center justify-center bg-default">
                     <IconifyIcon name={selectedShelf.icon || 'lucide:folder'} size={20} color={getThemeColor('foreground', isDark)} />
                   </View>
                   <View>
-                    <Text className="text-xl font-bold text-foreground">{selectedShelf.name}</Text>
+                    <Text className="text-xl font-semibold text-foreground">{selectedShelf.name}</Text>
                     <Text className="text-sm text-muted">
                       {selectedShelf.channels?.length || 0} channels
                     </Text>

@@ -222,7 +222,7 @@ export default function YouTubeImportScreen() {
         )}
 
         <View className="px-5 mt-8">
-          <View className="flex-row items-start gap-2.5 p-4 rounded-2xl bg-surface border border-border/60">
+          <View className="flex-row items-start gap-2.5 p-4 rounded-xl bg-surface border border-border/60">
             <View className="w-6 h-6 rounded-full items-center justify-center" style={{ backgroundColor: statusTintBg }}>
               <IconifyIcon name={youtubeSynced ? 'lucide:badge-check' : 'lucide:info'} size={14} color={statusTint} />
             </View>
@@ -241,7 +241,7 @@ export default function YouTubeImportScreen() {
 function PreviewSection({ title, subtitle, channels }: { title: string; subtitle: string; channels: DraftChannel[] }) {
   return (
     <View className="mb-4">
-      <Text className="text-base font-bold text-foreground">{title}</Text>
+      <Text className="text-base font-semibold text-foreground">{title}</Text>
       <Text className="text-xs text-muted mb-2">{subtitle}</Text>
       {channels.slice(0, 12).map((c) => (
         <View key={c.channelId} className="flex-row items-center gap-3 py-2">

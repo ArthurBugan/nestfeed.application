@@ -4,7 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@babel/preset-react": "^8.0.1",
-    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/geist": "^0.4.2",
     "@expo/ui": "~59.0.4",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@hookform/resolvers": "^7.0.0",

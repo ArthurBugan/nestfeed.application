@@ -60,7 +60,7 @@ export default function EditAnimeScreen() {
         />
 
         <View className="px-5 pt-6">
-          <View className="bg-surface rounded-xl p-4 border border-border/50 mb-6">
+          <View className="bg-surface rounded-lg p-4 border border-border/50 mb-6">
             <Input
               label="Anime Name"
               value={name}

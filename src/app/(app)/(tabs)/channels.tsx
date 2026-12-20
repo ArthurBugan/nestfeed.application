@@ -223,11 +223,11 @@ function ChannelOverview({ channel, onChangeGroup }: { channel: Channel; onChang
       {thumbnail ? (
         <Image source={{ uri: thumbnail }} style={{ width: 88, height: 88, borderRadius: 20 }} />
       ) : (
-        <View className="w-20 h-20 rounded-3xl items-center justify-center bg-default">
+        <View className="w-20 h-20 rounded-2xl items-center justify-center bg-default">
           <IconifyIcon name="lucide:tv" size={40} />
         </View>
       )}
-      <Text className="text-xl font-bold text-foreground" maxFontSizeMultiplier={1.4}>
+      <Text className="text-xl font-semibold text-foreground" maxFontSizeMultiplier={1.4}>
         {channel.name}
       </Text>
       {channel.description ? (

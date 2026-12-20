@@ -2,19 +2,17 @@ import { useEffect, useState, useRef } from 'react';
 import { View, Text, Alert, KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useLogin, useGoogleLogin, useDiscordLogin, useAppleLogin, useIsOAuthLoading } from '@/hooks';
-import { useTheme } from '@/theme/ThemeProvider';
 import { IconifyIcon } from '@/components/IconifyIcon';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import AdMobManager from '@/components/Admob';
 import { Input, type InputHandle } from '@/components/Input';
 import { Button } from '@/components/ui/Button';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { getThemeColor } from '@/theme/themeColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Logo } from '@/components/ui/Logo';
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { isDark } = useTheme();
   const insets = useSafeAreaInsets();
 
   const [email, setEmail] = useState('');
@@ -84,16 +82,13 @@ export default function LoginScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          <View className="flex-row items-center gap-2.5 mb-8">
-            <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
-              <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
-            </View>
-            <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
+          <View className="mb-8">
+            <Logo />
           </View>
 
           <View className="mb-8">
-            <Text className="text-xl font-bold text-foreground mb-1">Welcome Back</Text>
-            <Text className="text-base text-muted">Sign in to continue to Nestfeed</Text>
+            <Text className="text-xl font-semibold text-foreground mb-1">Welcome Back</Text>
+            <Text className="text-base text-muted">Sign in to continue to NestFeed</Text>
           </View>
 
           <View className="mb-8">
@@ -154,7 +149,7 @@ export default function LoginScreen() {
 
           <View className="gap-3 mb-6">
             <PressableScale
-              className="bg-white flex-row items-center rounded-xl p-3.5 border border-black/10"
+              className="bg-white flex-row items-center rounded-lg p-3.5 border border-black/10"
               onPress={handleGoogleLogin}
               disabled={googleLogin.isLoading || isOAuthLoading}
               accessible
@@ -172,7 +167,7 @@ export default function LoginScreen() {
             </PressableScale>
 
             <PressableScale
-              className="bg-[#5865F2] flex-row items-center rounded-xl p-3.5"
+              className="bg-[#5865F2] flex-row items-center rounded-lg p-3.5"
               onPress={handleDiscordLogin}
               disabled={discordLogin.isLoading || isOAuthLoading}
               accessible

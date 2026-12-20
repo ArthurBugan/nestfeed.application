@@ -35,7 +35,7 @@ export default function OAuthCallback() {
   return (
     <Screen padded={false}>
       <View className="flex-1 items-center justify-center p-6">
-        <View className="w-16 h-16 rounded-2xl items-center justify-center mb-4 bg-accent/10">
+        <View className="w-16 h-16 rounded-xl items-center justify-center mb-4 bg-accent/10">
           <ActivityIndicator size="large" color={getThemeColor('accent', isDark)} />
         </View>
         <Text className="text-foreground text-lg font-medium">

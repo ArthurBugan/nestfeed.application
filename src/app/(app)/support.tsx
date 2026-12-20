@@ -20,7 +20,7 @@ export default function SupportScreen() {
         <View className="w-20 h-20 rounded-tile items-center justify-center mb-4 bg-accent/10">
           <IconifyIcon name="lucide:life-buoy" size={40} className="text-accent" />
         </View>
-        <Text className="text-2xl font-bold text-foreground mb-2">How can we help?</Text>
+        <Text className="text-2xl font-semibold text-foreground mb-2">How can we help?</Text>
         <Text className="text-muted text-center max-w-xs">
           We're here to help. Reach out and we'll respond as soon as possible.
         </Text>

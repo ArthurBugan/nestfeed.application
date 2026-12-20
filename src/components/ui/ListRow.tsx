@@ -67,7 +67,7 @@ export function ListRow({
       {leading ??
         (icon ? (
           <View
-            className="w-11 h-11 rounded-xl items-center justify-center"
+            className="w-11 h-11 rounded-lg items-center justify-center"
             style={{ backgroundColor: getThemeColor(TINTS[iconTint], isDark) }}
           >
             <IconifyIcon

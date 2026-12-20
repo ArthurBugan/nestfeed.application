@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { getThemeColor } from '@/theme/themeColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Logo } from '@/components/ui/Logo';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -85,11 +86,8 @@ export default function RegisterScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingTop: Math.max(insets.top, 24), paddingHorizontal: 24 }}>
-          <View className="flex-row items-center gap-2.5 mb-8">
-            <View className="w-11 h-11 rounded-2xl bg-accent items-center justify-center">
-              <IconifyIcon name="lucide:layers" size={22} color={getThemeColor('accent-foreground', isDark)} />
-            </View>
-            <Text className="text-3xl font-bold text-foreground">Nestfeed</Text>
+          <View className="mb-8">
+            <Logo />
           </View>
 
           <PressableScale
@@ -104,7 +102,7 @@ export default function RegisterScreen() {
           </PressableScale>
 
           <View className="mb-8">
-            <Text className="text-xl font-bold text-foreground mb-1">Create Account</Text>
+            <Text className="text-xl font-semibold text-foreground mb-1">Create Account</Text>
             <Text className="text-base text-muted">Join us today and start organizing</Text>
           </View>
 
@@ -163,7 +161,7 @@ export default function RegisterScreen() {
 
           <View className="gap-3 mb-6">
             <PressableScale
-              className="bg-white flex-row items-center rounded-xl p-3.5 border border-black/10"
+              className="bg-white flex-row items-center rounded-lg p-3.5 border border-black/10"
               onPress={handleGoogleLogin}
               disabled={googleLogin.isLoading}
               accessible
@@ -181,7 +179,7 @@ export default function RegisterScreen() {
             </PressableScale>
 
             <PressableScale
-              className="bg-[#5865F2] flex-row items-center rounded-xl p-3.5"
+              className="bg-[#5865F2] flex-row items-center rounded-lg p-3.5"
               onPress={handleDiscordLogin}
               disabled={discordLogin.isLoading}
               accessible

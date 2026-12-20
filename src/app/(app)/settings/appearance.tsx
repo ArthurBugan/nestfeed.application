@@ -11,7 +11,7 @@ const THEMES = [
   { value: 'system', label: 'System', description: 'Follow device settings', icon: 'lucide:monitor' },
   { value: 'light', label: 'Light', description: 'Always use light mode', icon: 'lucide:sun' },
   { value: 'dark', label: 'Dark', description: 'Always use dark mode', icon: 'lucide:moon' },
-  { value: 'groupify', label: 'Groupify', description: 'Brand emerald theme', icon: 'lucide:sparkles' },
+  { value: 'groupify', label: 'Ember', description: 'Warm dark theme with an amber accent', icon: 'lucide:flame' },
 ] as const;
 
 const FONT_SIZES = ['small', 'medium', 'large'] as const;

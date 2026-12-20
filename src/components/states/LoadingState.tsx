@@ -39,9 +39,9 @@ export function LoadingState({
       accessibilityLabel={label}
     >
       {Array.from({ length: rows }, (_, i) => (
-        <View key={i} className="bg-surface rounded-xl p-3.5 flex-row items-center gap-3">
+        <View key={i} className="bg-surface rounded-lg p-3.5 flex-row items-center gap-3">
           <Skeleton
-            className="rounded-xl"
+            className="rounded-lg"
             style={{ width: 44, height: 44 }}
             variant={reduceMotion ? 'none' : 'shimmer'}
           />
