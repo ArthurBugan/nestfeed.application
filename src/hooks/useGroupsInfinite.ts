@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query';
 import { groupsApi } from '@/api/endpoints/groups';
 import type { PaginatedResponse, Group } from '@/types';
 
@@ -9,15 +9,16 @@ export function useGroupsInfinite(options: { page?: number; search?: string; lim
 
   const query = useInfiniteQuery<PaginatedResponse<Group>>({
     queryKey: ['groups', search],
-    queryFn: () => groupsApi.list({ 
-      page: options.page ?? 1, 
-      limit: options.limit ?? 20, 
-      search: options.search ?? search 
+    queryFn: ({ pageParam }) => groupsApi.list({
+      page: pageParam as number,
+      limit: options.limit ?? 20,
+      search: options.search ?? search
     }),
-    getNextPageParam: (lastPage) => lastPage?.pagination && lastPage.pagination.page < lastPage.pagination.totalPages 
-      ? lastPage.pagination.page + 1 
+    getNextPageParam: (lastPage) => lastPage?.pagination && lastPage.pagination.page < lastPage.pagination.totalPages
+      ? lastPage.pagination.page + 1
       : undefined,
-    initialPageParam: 1,
+    initialPageParam: options.page ?? 1,
+    placeholderData: keepPreviousData,
     enabled: isActive,
   });
 
