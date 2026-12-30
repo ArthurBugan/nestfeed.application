@@ -40,7 +40,7 @@ export default function GroupsStack() {
       <Stack.Screen name="choose-icon" options={picker} />
       <Stack.Screen name="choose-parent" options={picker} />
       <Stack.Screen name="[id]/share" />
-      <Stack.Screen name="[id]/add-channel" />
+      <Stack.Screen name="[id]/add-channel" options={picker} />
     </Stack>
   );
 }
