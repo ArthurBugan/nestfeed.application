@@ -1,0 +1,76 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.skills
+screenshots
+
+docs/**
+graphify-out/**
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+.env*.production
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# Android/Kotlin local build artifacts
+android/.kotlin/
+/build-*.aab
+
+# marketing kit (local only)
+marketing/
+.claude/agents/marketing.md
+
+# EAS: .easignore replaces every .gitignore
+ios/build/
+ios/Pods/
+ios/DerivedData/
+ios/**/xcuserdata/
+ios/.xcode.env.local
+*.ipa
+*.jsbundle
+android/build/
+android/app/build/
+android/app/.cxx/
+android/.gradle/
+android/.idea/
+android/local.properties
+*.apk
+*.aab
+
+# local tooling, never part of the build
+.claude/
+marketing/
+.maestro/
+coverage/
+src/__tests__/
